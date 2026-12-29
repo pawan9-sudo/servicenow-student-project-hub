@@ -24,7 +24,7 @@
         <a href="../index.html#projects">Projects</a>
         <a href="../index.html#assignments">Assignments</a>
         <a href="../faculty/index.html">Faculty</a>
-        <a href="../guides/student-github.html">GitHub guide</a>
+        <a href="../guides/student-github.html">Student guide</a>
       </nav>
     </div>
   </header>
@@ -38,13 +38,13 @@
         <p>One outage produces many similar tickets.</p>
         <div class="detail-actions">
           <a class="btn btn-primary" href="../downloads/Student-08-Project-08.zip" download>Download Project Package</a>
-          <a class="btn btn-ghost" href="../guides/student-github.html">GitHub publishing guide</a>
+          <a class="btn btn-ghost" href="#next-steps">What to do after download</a>
         </div>
       </div>
     </section>
     <div class="wrap layout">
       <aside class="toc" aria-label="Project sections">
-        <a href="#title">1. Project title</a>
+        <!-- student-steps --><a href="#next-steps"><strong>Start here: next steps</strong></a><!-- /student-steps --><a href="#title">1. Project title</a>
         <a href="#scenario">2. Business scenario</a>
         <a href="#overview">3. Project overview</a>
         <a href="#problem">4. Business problem</a>
@@ -59,7 +59,50 @@
         <a href="#download">13. Download</a>
       </aside>
       <div>
-        <section class="block" id="title"><h2>1. Project title</h2><p>Project 08: Duplicate Incident Detection</p><p>Assigned to Student 08 only.</p></section>
+        <!-- student-steps --><section class="block steps" id="next-steps"><h2>Student 08: what to do after download</h2><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-08-Project-08.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build Duplicate Incident Detection.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Create the Script Includes (matcher first, then Ajax wrapper)</li><li>Create the onChange client script on short_description</li></ol>
+    Your scripts are <code>src/client-scripts/show_duplicates.js</code>, <code>src/script-includes/DuplicateIncidentAjax.js</code>, <code>src/script-includes/DuplicateMatcher.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/duplicates.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-08-duplicate-incident-detection</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-08-duplicate-incident-detection</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 08" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-08-duplicate-incident-detection</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-08-Project-08
+git init
+git add .
+git commit -m &quot;Add Project 08&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-08-duplicate-incident-detection.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p><p><a href="../guides/student-github.html#student-08">Open these steps on the student guide page</a></p></section><!-- /student-steps --><section class="block" id="title"><h2>1. Project title</h2><p>Project 08: Duplicate Incident Detection</p><p>Assigned to Student 08 only.</p></section>
         <section class="block" id="scenario"><h2>2. Business scenario</h2><p>One outage produces many similar tickets.</p></section>
         <section class="block" id="overview"><h2>3. Project overview</h2><p>Compare short descriptions of recent active incidents with token overlap and warn the agent.</p><p>B (custom matching). C: Predictive Intelligence similarity is a licensed capability and not required.</p><div class="chips"><span class="pill">Intermediate</span><span class="pill navy">ITSM</span></div></section>
         <section class="block" id="problem"><h2>4. Business problem</h2><p>One outage produces many similar tickets.</p></section>

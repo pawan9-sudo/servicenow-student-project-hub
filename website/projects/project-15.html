@@ -24,7 +24,7 @@
         <a href="../index.html#projects">Projects</a>
         <a href="../index.html#assignments">Assignments</a>
         <a href="../faculty/index.html">Faculty</a>
-        <a href="../guides/student-github.html">GitHub guide</a>
+        <a href="../guides/student-github.html">Student guide</a>
       </nav>
     </div>
   </header>
@@ -38,13 +38,13 @@
         <p>Agents lose time searching for how similar problems were solved.</p>
         <div class="detail-actions">
           <a class="btn btn-primary" href="../downloads/Student-15-Project-15.zip" download>Download Project Package</a>
-          <a class="btn btn-ghost" href="../guides/student-github.html">GitHub publishing guide</a>
+          <a class="btn btn-ghost" href="#next-steps">What to do after download</a>
         </div>
       </div>
     </section>
     <div class="wrap layout">
       <aside class="toc" aria-label="Project sections">
-        <a href="#title">1. Project title</a>
+        <!-- student-steps --><a href="#next-steps"><strong>Start here: next steps</strong></a><!-- /student-steps --><a href="#title">1. Project title</a>
         <a href="#scenario">2. Business scenario</a>
         <a href="#overview">3. Project overview</a>
         <a href="#problem">4. Business problem</a>
@@ -59,7 +59,50 @@
         <a href="#download">13. Download</a>
       </aside>
       <div>
-        <section class="block" id="title"><h2>1. Project title</h2><p>Project 15: AI-Powered Incident Resolution Assistant</p><p>Assigned to Student 15 only.</p></section>
+        <!-- student-steps --><section class="block steps" id="next-steps"><h2>Student 15: what to do after download</h2><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-15-Project-15.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build AI-Powered Incident Resolution Assistant.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Create the <code>DuplicateMatcher</code> Script Include first. It is included in your package</li><li>Create the Script Includes</li><li>Add a form UI Action named <code>Suggest resolution</code> (server side) using the script</li><li>Advanced only: create REST Message <code>LLM Service</code> with method <code>suggest</code> and variable ${body}; keep the API key in the record&#x27;s credential settings</li></ol>
+    Your scripts are <code>src/rest/llm_draft.js</code> (optional advanced extension), <code>src/script-includes/DuplicateMatcher.js</code>, <code>src/script-includes/ResolutionAssistant.js</code>, <code>src/scripts/ui_action_suggest.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/resolved.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-15-incident-resolution-assistant</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-15-incident-resolution-assistant</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 15" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-15-incident-resolution-assistant</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-15-Project-15
+git init
+git add .
+git commit -m &quot;Add Project 15&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-15-incident-resolution-assistant.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p><p><a href="../guides/student-github.html#student-15">Open these steps on the student guide page</a></p></section><!-- /student-steps --><section class="block" id="title"><h2>1. Project title</h2><p>Project 15: AI-Powered Incident Resolution Assistant</p><p>Assigned to Student 15 only.</p></section>
         <section class="block" id="scenario"><h2>2. Business scenario</h2><p>Agents lose time searching for how similar problems were solved.</p></section>
         <section class="block" id="overview"><h2>3. Project overview</h2><p>Retrieval only: show similar resolved incidents and published knowledge articles. No external AI needed. The MVP is rule-based search, not AI; describe it that way.</p><p>B (retrieval). C: Now Assist is licensed. D: advanced stage calls an external LLM API.</p><div class="chips"><span class="pill">Advanced</span><span class="pill navy">Integration</span></div></section>
         <section class="block" id="problem"><h2>4. Business problem</h2><p>Agents lose time searching for how similar problems were solved.</p></section>
@@ -102,7 +145,7 @@
         <section class="block" id="modules"><h2>6. Modules involved</h2><ul><li>Incident Management</li><li>Knowledge Management</li></ul></section>
         <section class="block" id="requirements"><h2>7. Functional requirements</h2><ul><li>Suggest up to 3 similar resolved incidents and 3 articles</li><li>Respect the user&#x27;s read access</li><li>Advanced: draft suggestion with personal data masked</li><li>A human must review before anything is saved</li></ul><h3>Limitations</h3><ul><li>Word matching, not semantic understanding</li><li>Masking is basic and misses names</li><li>AI output can be wrong</li></ul></section>
         <section class="block" id="tech"><h2>8. Technologies used</h2><ul><li>Retrieval</li><li>GlideRecordSecure</li><li>UI Actions</li><li>Script Includes</li><li>ServiceNow PDI</li><li>JavaScript</li><li>GitHub</li></ul></section>
-        <section class="block" id="roadmap"><h2>9. Implementation roadmap</h2><ol><li>Complete project 8 first (reuses DuplicateMatcher)</li><li>Create the Script Includes</li><li>Add a form UI Action named `Suggest resolution` (server side) using the script</li><li>Advanced only: create REST Message `LLM Service` with method `suggest` and variable ${body}; keep the API key in the record&#x27;s credential settings</li></ol><p>The downloadable package contains the copy-paste scripts and the full configuration guide.</p></section>
+        <section class="block" id="roadmap"><h2>9. Implementation roadmap</h2><ol><li>Create the `DuplicateMatcher` Script Include first. It is included in your package</li><li>Create the Script Includes</li><li>Add a form UI Action named `Suggest resolution` (server side) using the script</li><li>Advanced only: create REST Message `LLM Service` with method `suggest` and variable ${body}; keep the API key in the record&#x27;s credential settings</li></ol><p>The downloadable package contains the copy-paste scripts and the full configuration guide.</p></section>
         <section class="block" id="deliverables"><h2>10. Deliverables</h2><ul><li>Configured project in your own PDI</li><li>Completed test cases with your actual results</li><li>Your own screenshots</li><li>GitHub repository servicenow-project-15-incident-resolution-assistant</li><li>Resume and LinkedIn text based on tested work</li></ul></section>
         <section class="block" id="testing"><h2>11. Testing requirements</h2><div class="table-wrap"><table class="data"><thead><tr><th>ID</th><th>Type</th><th>Steps</th><th>Expected result</th></tr></thead><tbody><tr><td>TC01</td><td>Positive</td><td>Incident similar to a resolved one</td><td>Suggestion shown</td></tr><tr><td>TC02</td><td>Positive</td><td>mask() on text with email</td><td>Email replaced</td></tr><tr><td>TC03</td><td>Negative</td><td>No similar data</td><td>Clear no-result message</td></tr><tr><td>TC04</td><td>Negative</td><td>LLM service down</td><td>Error message, form still works</td></tr><tr><td>TC05</td><td>Negative</td><td>User without itil</td><td>Button hidden</td></tr></tbody></table></div><p>Record actual results yourself. These expected results have not been verified in a ServiceNow instance by this hub.</p></section>
         <section class="block" id="resume"><h2>12. Resume description</h2><p>Academic project in a ServiceNow PDI. After you build and test the work, describe what you configured and how you verified it. Do not copy a finished claim before the work is done.</p><pre># Resume bullets: AI-Powered Incident Resolution Assistant

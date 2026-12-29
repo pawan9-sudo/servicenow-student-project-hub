@@ -78,6 +78,22 @@
     render();
   }
 
+  function openStudent() {
+    var target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target && target.classList.contains("student")) {
+      target.open = true;
+      target.scrollIntoView();
+    }
+  }
+  openStudent();
+  window.addEventListener("hashchange", openStudent);
+  document.querySelectorAll(".jump").forEach(function (link) {
+    link.addEventListener("click", function () {
+      var target = document.getElementById(link.getAttribute("href").slice(1));
+      if (target) target.open = true;
+    });
+  });
+
   function sizeDiagrams() {
     document.querySelectorAll(".diagram").forEach(function (panel) {
       var svg = panel.querySelector("svg");

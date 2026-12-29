@@ -118,6 +118,8 @@ def main() -> int:
                 wrong = f"Student-{other:02d}-Project-{other:02d}.zip"
                 if wrong in html:
                     fail(f"{page.name} links to {wrong}")
+            if 'id="next-steps"' not in html:
+                fail(f"{page.name} has no after-download steps")
             if 'class="mermaid"' not in html and "mermaid" not in html:
                 fail(f"{page.name} has no diagram markup")
 

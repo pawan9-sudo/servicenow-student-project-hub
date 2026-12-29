@@ -24,23 +24,684 @@
         <a href="../index.html#projects">Projects</a>
         <a href="../index.html#assignments">Assignments</a>
         <a href="../faculty/index.html">Faculty</a>
-        <a href="../guides/student-github.html" aria-current="page">GitHub guide</a>
+        <a href="../guides/student-github.html" aria-current="page">Student guide</a>
       </nav>
     </div>
   </header>
   
-  <main id="main" class="section"><div class="wrap">
-    <h1>Student GitHub publishing guide</h1>
-    <p>Publish only your assigned project, and only to your own GitHub account.</p>
+  <main id="main" class="section"><div class="wrap guide">
+    <h1>Student guide: after download and GitHub publishing</h1>
+    <p>Pick your student number below to see your own steps, scripts and repository name.</p>
+    <section class="block steps"><h2>The short version</h2>
     <ol>
-      <li>Open the hub and find your student slot.</li>
-      <li>Open that project page and download that package only.</li>
-      <li>Extract the ZIP.</li>
-      <li>Create a repository in your own GitHub account. Suggested names:</li>
-    </ol>
-    <ul><li>Student 01: <code>servicenow-project-01-incident-management</code></li><li>Student 02: <code>servicenow-project-02-automated-incident-assignment</code></li><li>Student 03: <code>servicenow-project-03-sla-monitoring</code></li><li>Student 04: <code>servicenow-project-04-employee-onboarding</code></li><li>Student 05: <code>servicenow-project-05-access-request-approval</code></li><li>Student 06: <code>servicenow-project-06-hardware-service-catalog</code></li><li>Student 07: <code>servicenow-project-07-change-risk-assessment</code></li><li>Student 08: <code>servicenow-project-08-duplicate-incident-detection</code></li><li>Student 09: <code>servicenow-project-09-cmdb-management</code></li><li>Student 10: <code>servicenow-project-10-it-asset-management</code></li><li>Student 11: <code>servicenow-project-11-rest-api-integration</code></li><li>Student 12: <code>servicenow-project-12-data-import-engine</code></li><li>Student 13: <code>servicenow-project-13-acl-security-framework</code></li><li>Student 14: <code>servicenow-project-14-vulnerability-remediation</code></li><li>Student 15: <code>servicenow-project-15-incident-resolution-assistant</code></li></ul>
-    <p>Use the publishing steps inside your package, or run <code>bash scripts/publish-to-github.sh</code> from the extracted folder.</p>
-    <p>Never share a GitHub password. Never paste a token into the repository. The faculty account must not be used to publish student repositories.</p>
+      <li>Download and extract only your assigned ZIP.</li>
+      <li>Read <code>README.md</code> and build the project in your ServiceNow PDI using <code>docs/05-implementation-guide.md</code>.</li>
+      <li>Record your test results in <code>docs/06-test-cases.md</code> and save screenshots in <code>screenshots/</code>.</li>
+      <li>Create a repository in your own GitHub account with your assigned name.</li>
+      <li>Upload the extracted files and send the repository link to faculty.</li>
+    </ol></section>
+    <h2>Choose your student number</h2>
+    <nav class="jumps" aria-label="Student numbers"><a class="jump" href="#student-01">01</a><a class="jump" href="#student-02">02</a><a class="jump" href="#student-03">03</a><a class="jump" href="#student-04">04</a><a class="jump" href="#student-05">05</a><a class="jump" href="#student-06">06</a><a class="jump" href="#student-07">07</a><a class="jump" href="#student-08">08</a><a class="jump" href="#student-09">09</a><a class="jump" href="#student-10">10</a><a class="jump" href="#student-11">11</a><a class="jump" href="#student-12">12</a><a class="jump" href="#student-13">13</a><a class="jump" href="#student-14">14</a><a class="jump" href="#student-15">15</a></nav>
+    <details class="block steps student" id="student-01"><summary><span class="slot">Student 01</span> Enterprise ITSM Incident Management</summary><p><a class="btn btn-primary" href="../downloads/Student-01-Project-01.zip" download>Download Student-01-Project-01.zip</a> <a class="btn btn-line" href="../projects/project-01.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-01-Project-01.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build Enterprise ITSM Incident Management.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Confirm the Incident application is available (it is part of the base platform)</li><li>Create the Business Rule, Client Script, Script Include and UI Policy from <code>src/</code></li><li>Test with two users: one with <code>itil</code>, one with no role</li></ol>
+    Your scripts are <code>src/business-rules/validate_resolution.js</code>, <code>src/client-scripts/vip_caller_warning.js</code>, <code>src/script-includes/IncidentUtilsAjax.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/incidents.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-01-incident-management</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-01-incident-management</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 01" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-01-incident-management</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-01-Project-01
+git init
+git add .
+git commit -m &quot;Add Project 01&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-01-incident-management.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-02"><summary><span class="slot">Student 02</span> Automated Incident Assignment</summary><p><a class="btn btn-primary" href="../downloads/Student-02-Project-02.zip" download>Download Student-02-Project-02.zip</a> <a class="btn btn-line" href="../projects/project-02.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-02-Project-02.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build Automated Incident Assignment.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Create table <code>u_assignment_rule</code> (System Definition &gt; Tables) with the fields in data-model.md</li><li>Create groups with 2+ active members</li><li>Add rules, then create the Script Include and Business Rule</li><li>Disable overlapping native assignment rules while testing</li></ol>
+    Your scripts are <code>src/business-rules/auto_assign.js</code>, <code>src/script-includes/AssignmentEngine.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/assignment_rules.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-02-automated-incident-assignment</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-02-automated-incident-assignment</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 02" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-02-automated-incident-assignment</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-02-Project-02
+git init
+git add .
+git commit -m &quot;Add Project 02&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-02-automated-incident-assignment.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-03"><summary><span class="slot">Student 03</span> SLA Monitoring and Escalation</summary><p><a class="btn btn-primary" href="../downloads/Student-03-Project-03.zip" download>Download Student-03-Project-03.zip</a> <a class="btn btn-line" href="../projects/project-03.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-03-Project-03.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build SLA Monitoring and Escalation.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Service Level Management &gt; SLA &gt; SLA Definitions: create <code>P1 Resolution</code> (4 hours) and <code>P2 Resolution</code> (8 hours) on Incident</li><li>Set pause condition State is On Hold</li><li>Create table <code>u_sla_escalation_log</code></li><li>Register event <code>incident.sla.warning</code> (System Policy &gt; Events &gt; Registry)</li><li>Create the Scheduled Script Execution and a Notification fired by that event, recipients = Event parm 1</li></ol>
+    Your scripts are <code>src/scripts/sla_escalation_job.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/sla_tests.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-03-sla-monitoring</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-03-sla-monitoring</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 03" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-03-sla-monitoring</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-03-Project-03
+git init
+git add .
+git commit -m &quot;Add Project 03&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-03-sla-monitoring.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-04"><summary><span class="slot">Student 04</span> Employee Onboarding and Offboarding</summary><p><a class="btn btn-primary" href="../downloads/Student-04-Project-04.zip" download>Download Student-04-Project-04.zip</a> <a class="btn btn-line" href="../projects/project-04.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-04-Project-04.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build Employee Onboarding and Offboarding.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Create the three tables (the two that extend Task inherit number, state, assignment_group)</li><li>Load templates from sample data</li><li>Create the Script Include and two Business Rules</li><li>Restrict the request module to an HR role you create: <code>u_hr_lifecycle</code></li></ol>
+    Your scripts are <code>src/business-rules/block_early_close.js</code>, <code>src/business-rules/create_lifecycle_tasks.js</code>, <code>src/script-includes/LifecycleTasks.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/templates.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-04-employee-onboarding</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-04-employee-onboarding</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 04" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-04-employee-onboarding</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-04-Project-04
+git init
+git add .
+git commit -m &quot;Add Project 04&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-04-employee-onboarding.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-05"><summary><span class="slot">Student 05</span> Access Request Approval Automation</summary><p><a class="btn btn-primary" href="../downloads/Student-05-Project-05.zip" download>Download Student-05-Project-05.zip</a> <a class="btn btn-line" href="../projects/project-05.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-05-Project-05.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build Access Request Approval Automation.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Create table <code>u_business_application</code></li><li>Create catalog item <code>Application Access</code> with variables application (Reference), access_level (Select: read, write, admin), justification (Multi-line)</li><li>Add the catalog client script</li><li>Build the flow and set it as the item&#x27;s process</li><li>Add the self-approval Business Rule</li></ol>
+    Your scripts are <code>src/business-rules/block_self_approval.js</code>, <code>src/client-scripts/justification_required.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/applications.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-05-access-request-approval</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-05-access-request-approval</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 05" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-05-access-request-approval</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-05-Project-05
+git init
+git add .
+git commit -m &quot;Add Project 05&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-05-access-request-approval.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-06"><summary><span class="slot">Student 06</span> Hardware Request Service Catalog</summary><p><a class="btn btn-primary" href="../downloads/Student-06-Project-06.zip" download>Download Student-06-Project-06.zip</a> <a class="btn btn-line" href="../projects/project-06.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-06-Project-06.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build Hardware Request Service Catalog.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Service Catalog &gt; Maintain Items: create <code>Hardware Request</code></li><li>Variables: hardware_type (Select Box: laptop, monitor, keyboard), developer_spec (CheckBox), qty (Single Line Text), reason (Multi-line)</li><li>Catalog UI Policy: hardware_type is laptop shows developer_spec</li><li>Add client script, flow and Business Rule</li></ol>
+    Your scripts are <code>src/business-rules/enforce_quantity.js</code>, <code>src/client-scripts/validate_quantity.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/orders.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-06-hardware-service-catalog</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-06-hardware-service-catalog</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 06" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-06-hardware-service-catalog</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-06-Project-06
+git init
+git add .
+git commit -m &quot;Add Project 06&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-06-hardware-service-catalog.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-07"><summary><span class="slot">Student 07</span> Change Risk Assessment Engine</summary><p><a class="btn btn-primary" href="../downloads/Student-07-Project-07.zip" download>Download Student-07-Project-07.zip</a> <a class="btn btn-line" href="../projects/project-07.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-07-Project-07.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build Change Risk Assessment Engine.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Add fields u_risk_score and u_risk_reasons to change_request</li><li>Add a True/False field u_critical to cmdb_ci for the MVP</li><li>Create the Script Include and two Business Rules</li></ol>
+    Your scripts are <code>src/business-rules/calculate_risk.js</code>, <code>src/business-rules/gate_authorize.js</code>, <code>src/script-includes/ChangeRiskCalculator.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/changes.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-07-change-risk-assessment</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-07-change-risk-assessment</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 07" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-07-change-risk-assessment</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-07-Project-07
+git init
+git add .
+git commit -m &quot;Add Project 07&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-07-change-risk-assessment.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-08"><summary><span class="slot">Student 08</span> Duplicate Incident Detection</summary><p><a class="btn btn-primary" href="../downloads/Student-08-Project-08.zip" download>Download Student-08-Project-08.zip</a> <a class="btn btn-line" href="../projects/project-08.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-08-Project-08.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build Duplicate Incident Detection.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Create the Script Includes (matcher first, then Ajax wrapper)</li><li>Create the onChange client script on short_description</li></ol>
+    Your scripts are <code>src/client-scripts/show_duplicates.js</code>, <code>src/script-includes/DuplicateIncidentAjax.js</code>, <code>src/script-includes/DuplicateMatcher.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/duplicates.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-08-duplicate-incident-detection</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-08-duplicate-incident-detection</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 08" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-08-duplicate-incident-detection</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-08-Project-08
+git init
+git add .
+git commit -m &quot;Add Project 08&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-08-duplicate-incident-detection.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-09"><summary><span class="slot">Student 09</span> CMDB and CI Relationship Management</summary><p><a class="btn btn-primary" href="../downloads/Student-09-Project-09.zip" download>Download Student-09-Project-09.zip</a> <a class="btn btn-line" href="../projects/project-09.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-09-Project-09.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build CMDB and CI Relationship Management.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Create CIs from sample data</li><li>Add relationships with type <code>Depends on::Used by</code> (parent depends on child)</li><li>Create the Script Include; run the test script in Scripts - Background on a PDI only</li><li>Advanced: load CIs through the Identification and Reconciliation Engine</li></ol>
+    Your scripts are <code>src/script-includes/CIImpact.js</code>, <code>src/scripts/ire_load.js</code>, <code>src/scripts/test_impact.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/cis.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-09-cmdb-management</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-09-cmdb-management</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 09" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-09-cmdb-management</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-09-Project-09
+git init
+git add .
+git commit -m &quot;Add Project 09&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-09-cmdb-management.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-10"><summary><span class="slot">Student 10</span> Hardware and Software Asset Management</summary><p><a class="btn btn-primary" href="../downloads/Student-10-Project-10.zip" download>Download Student-10-Project-10.zip</a> <a class="btn btn-line" href="../projects/project-10.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-10-Project-10.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build Hardware and Software Asset Management.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Create a hardware model and model category</li><li>Create assets through Asset &gt; Portfolios &gt; Hardware Assets</li><li>Create u_software_entitlement</li><li>Add the Business Rules and scheduled job; register event <code>asset.warranty.expiring</code></li></ol>
+    Your scripts are <code>src/business-rules/check_compliance.js</code>, <code>src/business-rules/require_owner.js</code>, <code>src/scripts/warranty_job.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/entitlements.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-10-it-asset-management</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-10-it-asset-management</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 10" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-10-it-asset-management</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-10-Project-10
+git init
+git add .
+git commit -m &quot;Add Project 10&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-10-it-asset-management.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-11"><summary><span class="slot">Student 11</span> REST API Integration Framework</summary><p><a class="btn btn-primary" href="../downloads/Student-11-Project-11.zip" download>Download Student-11-Project-11.zip</a> <a class="btn btn-line" href="../projects/project-11.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-11-Project-11.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build REST API Integration Framework.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>System Web Services &gt; Scripted REST APIs: create API <code>student_integration</code>, resource POST <code>/incidents</code> with the script; keep Requires authentication checked</li><li>Create a REST API ACL requiring role <code>u_integration</code> and apply it to the resource</li><li>Create table u_integration_log</li><li>System Web Services &gt; Outbound &gt; REST Message <code>Partner API</code>, HTTP method <code>post_update</code> with variable ${body}</li><li>For OAuth: System OAuth &gt; Application Registry; then set the REST Message authentication to OAuth 2.0 with that profile</li></ol>
+    Your scripts are <code>src/rest/post_incident.js</code>, <code>src/script-includes/PartnerClient.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/request.json</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-11-rest-api-integration</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-11-rest-api-integration</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 11" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-11-rest-api-integration</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-11-Project-11
+git init
+git add .
+git commit -m &quot;Add Project 11&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-11-rest-api-integration.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-12"><summary><span class="slot">Student 12</span> Data Import and Transformation Engine</summary><p><a class="btn btn-primary" href="../downloads/Student-12-Project-12.zip" download>Download Student-12-Project-12.zip</a> <a class="btn btn-line" href="../projects/project-12.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-12-Project-12.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build Data Import and Transformation Engine.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>System Import Sets &gt; Load Data: upload sample CSV, table u_imp_computer</li><li>Create Transform Map to cmdb_ci_computer</li><li>Field maps: u_name to name, u_serial_number to serial_number with Coalesce = true</li><li>Add the two transform scripts and run Transform</li><li>For production-style CMDB loads, prefer IRE (project 9); this direct map is for learning</li></ol>
+    Your scripts are <code>src/scripts/transform_onAfter.js</code>, <code>src/scripts/transform_onBefore.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/computers.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-12-data-import-engine</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-12-data-import-engine</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 12" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-12-data-import-engine</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-12-Project-12
+git init
+git add .
+git commit -m &quot;Add Project 12&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-12-data-import-engine.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-13"><summary><span class="slot">Student 13</span> Role-Based Access Control and ACL Security</summary><p><a class="btn btn-primary" href="../downloads/Student-13-Project-13.zip" download>Download Student-13-Project-13.zip</a> <a class="btn btn-line" href="../projects/project-13.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-13-Project-13.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build Role-Based Access Control and ACL Security.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Create the table with Create access controls unchecked</li><li>Create roles and groups; add test users</li><li>Elevate to security_admin, then create the ACLs below</li><li>Test each cell of the matrix with Impersonate</li></ol>
+    Your scripts are <code>src/acl/read_case.js</code>, <code>src/business-rules/before_query.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/access_matrix.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-13-acl-security-framework</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-13-acl-security-framework</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 13" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-13-acl-security-framework</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-13-Project-13
+git init
+git add .
+git commit -m &quot;Add Project 13&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-13-acl-security-framework.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-14"><summary><span class="slot">Student 14</span> Vulnerability Remediation Management</summary><p><a class="btn btn-primary" href="../downloads/Student-14-Project-14.zip" download>Download Student-14-Project-14.zip</a> <a class="btn btn-line" href="../projects/project-14.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-14-Project-14.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build Vulnerability Remediation Management.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Create u_vuln_finding extending Task</li><li>Set Support group on test CIs</li><li>Create the Business Rules and daily job</li><li>Register event <code>vuln.finding.overdue</code></li><li>Use fictitious CVE ids such as CVE-0000-0001 in sample data</li></ol>
+    Your scripts are <code>src/business-rules/require_evidence.js</code>, <code>src/business-rules/set_due_and_group.js</code>, <code>src/scripts/overdue_job.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/findings.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-14-vulnerability-remediation</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-14-vulnerability-remediation</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 14" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-14-vulnerability-remediation</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-14-Project-14
+git init
+git add .
+git commit -m &quot;Add Project 14&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-14-vulnerability-remediation.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
+<details class="block steps student" id="student-15"><summary><span class="slot">Student 15</span> AI-Powered Incident Resolution Assistant</summary><p><a class="btn btn-primary" href="../downloads/Student-15-Project-15.zip" download>Download Student-15-Project-15.zip</a> <a class="btn btn-line" href="../projects/project-15.html">Project page</a></p><h3>Part 1: What to do after downloading</h3>
+<ol>
+  <li><strong>Extract the ZIP.</strong> Unzip <code>Student-15-Project-15.zip</code>. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains <code>README.md</code>.</li>
+  <li><strong>Read the brief.</strong> Open <code>README.md</code>, then <code>docs/01-objective-and-scenario.md</code> through <code>docs/04-data-model.md</code>.</li>
+  <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
+  <li><strong>Build AI-Powered Incident Resolution Assistant.</strong> Follow <code>docs/05-implementation-guide.md</code> in your PDI:
+    <ol><li>Create the <code>DuplicateMatcher</code> Script Include first. It is included in your package</li><li>Create the Script Includes</li><li>Add a form UI Action named <code>Suggest resolution</code> (server side) using the script</li><li>Advanced only: create REST Message <code>LLM Service</code> with method <code>suggest</code> and variable ${body}; keep the API key in the record&#x27;s credential settings</li></ol>
+    Your scripts are <code>src/rest/llm_draft.js</code> (optional advanced extension), <code>src/script-includes/DuplicateMatcher.js</code>, <code>src/script-includes/ResolutionAssistant.js</code>, <code>src/scripts/ui_action_suggest.js</code>. The comment at the top of each file says where it goes in ServiceNow. Use <code>sample-data/resolved.csv</code> as sample data.</li>
+  <li><strong>Test it.</strong> Run every test in <code>docs/06-test-cases.md</code> and write down what actually happened. Then go through <code>docs/07-validation-checklist.md</code>.</li>
+  <li><strong>Take screenshots.</strong> Capture the screens listed in <code>docs/13-screenshot-checklist.md</code> and save them in the <code>screenshots/</code> folder. Hide passwords, tokens and personal data.</li>
+</ol>
+<h3>Part 2: Publish to your own GitHub repository</h3>
+<p>Your repository name: <code>servicenow-project-15-incident-resolution-assistant</code></p>
+<h4>Easiest way: in the browser</h4>
+<ol>
+  <li>Sign in to <a href="https://github.com">github.com</a> with <strong>your own</strong> account. Create a free account if you do not have one.</li>
+  <li>Open <a href="https://github.com/new">github.com/new</a> and enter <code>servicenow-project-15-incident-resolution-assistant</code> as the repository name.</li>
+  <li>Choose <strong>Public</strong> if faculty asked for a public link, otherwise <strong>Private</strong>. Leave the README, .gitignore and license options off, then click <strong>Create repository</strong>.</li>
+  <li>Click <strong>uploading an existing file</strong>. Drag in everything <em>inside</em> your extracted folder (<code>README.md</code>, <code>docs</code>, <code>src</code> and the rest). Do not upload the ZIP file itself.</li>
+  <li>Type a message such as "Add Project 15" and click <strong>Commit changes</strong>.</li>
+  <li>Check that your README shows on the repository's front page, then send the link to faculty: <code>https://github.com/YOUR_USERNAME/servicenow-project-15-incident-resolution-assistant</code></li>
+</ol>
+<details class="more"><summary>Alternative: Git commands</summary>
+<p>Create the empty repository on GitHub first. Open a terminal in the folder that contains <code>README.md</code> and run these, replacing <code>YOUR_USERNAME</code>. Skip the first line if you are already inside that folder.</p>
+<pre>cd Student-15-Project-15
+git init
+git add .
+git commit -m &quot;Add Project 15&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/servicenow-project-15-incident-resolution-assistant.git
+git push -u origin main</pre>
+<p>Sign in through the browser prompt or Git Credential Manager when asked. To upload later changes:</p>
+<pre>git add .
+git commit -m &quot;Add my test results and screenshots&quot;
+git push</pre>
+<p>If you have GitHub CLI and have run <code>gh auth login</code>, you can instead run <code>bash scripts/publish-to-github.sh</code> inside the folder. It creates a private repository for you. On Windows, use Git Bash.</p>
+</details>
+<h3>Part 3: Finish up</h3>
+<ol>
+  <li>Complete <code>docs/12-completion-checklist.md</code> and upload any new files to the same repository with <strong>Add file</strong>, then <strong>Upload files</strong>.</li>
+  <li>Practise <code>docs/11-interview-questions.md</code> so you can explain your work.</li>
+  <li>Fill in <code>docs/09-resume-template.md</code> and <code>docs/10-linkedin-template.md</code> only with work you built and tested.</li>
+</ol>
+<p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p></details>
   </div></main>
 
   <footer class="footer">

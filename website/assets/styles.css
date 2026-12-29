@@ -442,3 +442,18 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); text-align:
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+.block { scroll-margin-top: 110px; }
+.steps { border-top: 4px solid var(--orange); }
+.steps li { margin-bottom: 8px; }
+.steps code { overflow-wrap: anywhere; }
+.steps h4 { margin: 16px 0 8px; font-size: 16px; }
+.guide { max-width: 920px; }
+.jumps { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.jump { min-width: 44px; text-align: center; padding: 8px; border-radius: 10px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
+.jump:hover { background: var(--orange); }
+.student summary { cursor: pointer; font-weight: 700; font-size: 18px; }
+.student .slot { color: var(--orange-2); margin-right: 8px; }
+.student .btn { margin: 4px 6px 4px 0; max-width: 100%; overflow-wrap: anywhere; }
+.more { background: var(--paper); border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
+.more summary { cursor: pointer; font-weight: 700; font-size: 16px; }

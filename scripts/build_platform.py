@@ -1294,6 +1294,8 @@ def main() -> None:
     shutil.copy2(ROOT / "faculty" / "STUDENT-GITHUB-PUBLISHING-GUIDE.md", ROOT / "website" / "guides" / "STUDENT-GITHUB-PUBLISHING-GUIDE.md")
     (ROOT / "website" / ".nojekyll").write_text("", encoding="utf-8")
     shutil.rmtree(build_root)
+    from add_student_steps import main as add_student_steps
+    add_student_steps()
     print("Built 15 projects and 15 packages")
 
 
