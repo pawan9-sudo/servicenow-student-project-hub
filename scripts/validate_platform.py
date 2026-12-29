@@ -57,7 +57,7 @@ def main() -> int:
         for rel in required_docs:
             if not (folder / rel).exists():
                 fail(f"project-{num} missing {rel}")
-        readme = (folder / "README.md").read_text(encoding="utf-8")
+        readme = (folder / "docs" / "00-start-here.md").read_text(encoding="utf-8")
         if f"Project {num}" not in readme:
             fail(f"project-{num} README does not identify Project {num}")
         titles.append(readme.splitlines()[0])
@@ -96,7 +96,7 @@ def main() -> int:
 
         # Isolation: package README must say only this project
         with zipfile.ZipFile(package) as zf:
-            readme_name = prefix + "README.md"
+            readme_name = prefix + "docs/00-start-here.md"
             if readme_name not in zf.namelist():
                 fail(f"{package.name} missing README")
             else:

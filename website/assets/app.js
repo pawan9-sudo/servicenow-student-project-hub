@@ -114,6 +114,27 @@
     });
   });
 
+  document.querySelectorAll("[data-readme]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var url = btn.getAttribute("data-readme");
+      function done(label) {
+        btn.textContent = label;
+        setTimeout(function () { btn.textContent = "Copy README"; }, 2500);
+      }
+      var text = fetch(url).then(function (r) {
+        if (!r.ok) throw new Error("fetch failed");
+        return r.text();
+      });
+      var copy;
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        copy = navigator.clipboard.write([new ClipboardItem({ "text/plain": text.then(function (t) { return new Blob([t], { type: "text/plain" }); }) })]);
+      } else {
+        copy = text.then(function (t) { return navigator.clipboard.writeText(t); });
+      }
+      copy.then(function () { done("Copied"); }, function () { done("Use Download instead"); });
+    });
+  });
+
   function sizeDiagrams() {
     document.querySelectorAll(".diagram").forEach(function (panel) {
       var svg = panel.querySelector("svg");

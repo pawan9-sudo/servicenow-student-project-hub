@@ -1,0 +1,32 @@
+# Student 09 — Project 09: CMDB and CI Relationship Management
+
+Assigned slot: **Student 09**  
+Assigned project: **Project 09 only**  
+Suggested repository: `servicenow-project-09-cmdb-management`
+
+> Status: the scripts in this package are learning examples. They were syntax-checked. They have **not** been run or tested in a ServiceNow instance. Configure them in your own Personal Developer Instance, record your own results, and describe only work you actually completed.
+
+## What this package is
+This package contains the materials for Project 09 only. Do not add the other 14 projects to this repository.
+
+## Business scenario
+Teams need to know which business services fail when a server fails.
+
+## Project objective
+Create server and application CIs, relate them, and list upstream dependants of a CI.
+
+## Capability class
+A (CMDB, Dependency Views, IRE) + B (impact walk). C: Discovery and Service Mapping are licensed ITOM products.
+
+Capability legend: A = native platform, B = custom development in these materials, C = licensed product not required for the MVP, D = external system.
+
+## Start here
+1. Read `docs/01-objective-and-scenario.md`
+2. Follow `docs/05-implementation-guide.md` in your PDI
+3. Run every test in `docs/06-test-cases.md` and fill in your own results
+4. Capture your own screenshots listed in `docs/13-screenshot-checklist.md`
+5. Publish this folder to **your** GitHub account using `docs/08-github-publishing.md`
+6. Fill resume and LinkedIn templates only after you can demonstrate the work
+
+## Honesty
+Claim only what you built and tested. Be ready to explain every script in a viva. Do not present this learning project as client or production work.

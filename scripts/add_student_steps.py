@@ -76,7 +76,7 @@ def steps(s: dict) -> str:
     return f"""<h3>Part 1: What to do after downloading</h3>
 <ol>
   <li><strong>Extract the ZIP.</strong> Unzip {code(s['zip'])}. On Windows, right-click it and choose <em>Extract All</em>. On a Mac, double-click it. Open the folder that contains {code('README.md')}.</li>
-  <li><strong>Read the brief.</strong> Open {code('README.md')}, then {code('docs/01-objective-and-scenario.md')} through {code('docs/04-data-model.md')}.</li>
+  <li><strong>Read the brief.</strong> Open {code('docs/00-start-here.md')}, then {code('docs/01-objective-and-scenario.md')} through {code('docs/04-data-model.md')}.</li>
   <li><strong>Get a ServiceNow instance.</strong> Sign in at <a href="https://developer.servicenow.com">developer.servicenow.com</a> and request your own free Personal Developer Instance (PDI).</li>
   <li><strong>Build {esc(s['title'])}.</strong> Follow {code('docs/05-implementation-guide.md')} in your PDI:
     <ol>{inline(s['roadmap'])}</ol>
@@ -116,6 +116,19 @@ def description(s: dict) -> str:
             '<button type="button" class="btn btn-navy" data-copy>Copy description</button></div>')
 
 
+def readme(s: dict) -> str:
+    base = f"../readmes/project-{s['n']}"
+    imgs = "".join(f'<a href="{base}/images/{i.name}"><img src="{base}/images/{i.name}" alt="{i.stem} diagram" loading="lazy"></a>'
+                   for i in sorted((SITE / "readmes" / f"project-{s['n']}" / "images").glob("*.png")) if i.stem != "banner")
+    return (f'<div class="desc"><h3>GitHub README</h3>'
+            f'<img class="readme-banner" src="{base}/images/banner.png" alt="{esc(s["title"])} banner" loading="lazy">'
+            f'<p>This README is already inside your ZIP as {code("README.md")}. If you paste it yourself, also upload the {code("images")} folder from the ZIP so the pictures show. '
+            'Add your name, and fill in test results and screenshots after you test the project.</p>'
+            f'<p><button type="button" class="btn btn-navy" data-readme="{base}/README.md">Copy README</button> '
+            f'<a class="btn btn-line" href="{base}/README.md" download="README.md">Download README.md</a></p>'
+            f'<details class="more"><summary>Preview diagrams</summary><div class="readme-imgs">{imgs}</div></details></div>')
+
+
 def insert_before(text: str, anchor: str, block: str) -> str:
     if anchor not in text:
         raise SystemExit(f"Anchor not found: {anchor}")
@@ -134,7 +147,7 @@ def update_project(s: dict) -> None:
                         '<a class="btn btn-ghost" href="#next-steps">What to do after download</a>')
     text = insert_before(text, '<a href="#title">', '<a href="#next-steps"><strong>Start here: next steps</strong></a>')
     block = (f'<section class="block steps" id="next-steps"><h2>Student {s["n"]}: what to do after download</h2>'
-             f'{description(s)}{steps(s)}<p><a href="../guides/student-github.html#student-{s["n"]}">Open these steps on the student guide page</a></p></section>')
+             f'{description(s)}{readme(s)}{steps(s)}<p><a href="../guides/student-github.html#student-{s["n"]}">Open these steps on the student guide page</a></p></section>')
     text = insert_before(text, '<section class="block" id="title">', block)
     s["page"].write_text(text, encoding="utf-8")
 
@@ -146,7 +159,7 @@ def update_guide(items: list[dict]) -> None:
     cards = "\n".join(
         f'<details class="block steps student" id="student-{s["n"]}"><summary><span class="slot">Student {s["n"]}</span> '
         f'{esc(s["title"])}</summary><p><a class="btn btn-primary" href="../downloads/{s["zip"]}" download>Download {s["zip"]}</a> '
-        f'<a class="btn btn-line" href="../projects/project-{s["n"]}.html">Project page</a></p>{description(s)}{steps(s)}</details>'
+        f'<a class="btn btn-line" href="../projects/project-{s["n"]}.html">Project page</a></p>{description(s)}{readme(s)}{steps(s)}</details>'
         for s in items
     )
     all_desc = "".join(

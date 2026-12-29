@@ -460,3 +460,6 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); text-align:
 .desc { background: var(--orange-soft); border-radius: 12px; padding: 16px; margin: 16px 0; }
 .desc h3 { margin-top: 0; }
 .desc button { cursor: pointer; border: 0; }
+.readme-banner { width: 100%; border-radius: 8px; display: block; }
+.readme-imgs img { display: block; margin: 12px auto; max-height: 420px; }
+.desc .btn { margin: 4px 6px 4px 0; }
