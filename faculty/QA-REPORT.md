@@ -43,7 +43,12 @@ Original requirements, architecture, data models, scripts, diagrams, sample data
 | Homepage search and category filter | Pass |
 | Faculty name field and CSV export | Pass |
 | Desktop and mobile layout after overflow fix | Pass |
-| GitHub Pages deployment | Not completed in this report until the repository is published |
+| GitHub Pages deployment | Pass. Public site: https://pawan9-sudo.github.io/servicenow-student-project-hub/ |
+| Live homepage, faculty page, both guides, all 15 project pages and all 15 ZIP URLs | Pass, HTTP 200 |
+| Live project download links | Pass. Each project page links only to its matching `Student-NN-Project-NN.zip` |
+| Live ZIP bytes match the local packages | Pass. Each live ZIP extracted and contained no other student package |
+| Live desktop and mobile browser check | Pass for homepage cards, search, category filter, project diagrams, downloads, faculty names, CSV export and both guides |
+| Diagram contrast and mobile diagram sizing | Pass after a website fix. Diagram panels are light, labels are readable, and wide diagrams scroll inside their panel on a narrow screen |
 
 ## Incomplete or untested items
 - No ServiceNow application was configured or tested in an instance.
@@ -51,4 +56,5 @@ Original requirements, architecture, data models, scripts, diagrams, sample data
 - Expected test results in the packages are source expectations, not observed results.
 - Student GitHub repositories are not created by the faculty account. Each student must publish to their own account.
 - Diagram rendering on the website depends on the Mermaid CDN.
+- GitHub Pages was verified at https://pawan9-sudo.github.io/servicenow-student-project-hub/ on 2026-12-29.
 - Faculty student names are stored only in the browser that entered them.

@@ -353,15 +353,36 @@ h1, h2, h3 { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.03em; l
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 12px;
-  overflow: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   margin: 12px 0;
   max-width: 100%;
 }
 .diagram svg {
+  display: block;
   max-width: 100%;
   height: auto;
 }
-.diagram pre.mermaid {
+.diagram.can-scroll svg {
+  max-width: none;
+  height: auto;
+}
+.diagram.can-scroll::after {
+  content: "Swipe sideways to see the full diagram";
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+.diagram pre.mermaid,
+.diagram .mermaid {
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+  margin: 0;
+  overflow: visible;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

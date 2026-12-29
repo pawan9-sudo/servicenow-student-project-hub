@@ -78,7 +78,66 @@
     render();
   }
 
+  function sizeDiagrams() {
+    document.querySelectorAll(".diagram").forEach(function (panel) {
+      var svg = panel.querySelector("svg");
+      if (!svg) return;
+      var box = svg.viewBox && svg.viewBox.baseVal;
+      var natural = box && box.width ? box.width : svg.getBoundingClientRect().width;
+      var available = panel.clientWidth - 24;
+      panel.classList.remove("can-scroll");
+      svg.style.width = Math.round(natural) + "px";
+      svg.style.maxWidth = Math.round(natural) + "px";
+      if (natural > available + 8) {
+        svg.style.maxWidth = "none";
+        panel.classList.add("can-scroll");
+      }
+    });
+  }
+
   if (window.mermaid) {
-    window.mermaid.initialize({ startOnLoad: true, theme: "neutral", securityLevel: "strict" });
+    window.mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      securityLevel: "strict",
+      themeVariables: {
+        background: "#f8fafc",
+        primaryColor: "#ffffff",
+        primaryTextColor: "#122033",
+        primaryBorderColor: "#1c3d66",
+        lineColor: "#1c3d66",
+        secondaryColor: "#fff4ea",
+        tertiaryColor: "#f6f8fb",
+        textColor: "#122033",
+        mainBkg: "#ffffff",
+        nodeBorder: "#1c3d66",
+        clusterBkg: "#f6f8fb",
+        titleColor: "#0b1f3a",
+        edgeLabelBackground: "#ffffff",
+        actorBkg: "#ffffff",
+        actorBorder: "#1c3d66",
+        actorTextColor: "#122033",
+        actorLineColor: "#1c3d66",
+        signalColor: "#1c3d66",
+        signalTextColor: "#122033",
+        labelBoxBkgColor: "#ffffff",
+        labelBoxBorderColor: "#1c3d66",
+        labelTextColor: "#122033",
+        loopTextColor: "#122033",
+        noteBkgColor: "#fff4ea",
+        noteTextColor: "#122033",
+        noteBorderColor: "#e87722",
+        activationBkgColor: "#fff4ea",
+        sequenceNumberColor: "#ffffff"
+      },
+      flowchart: { htmlLabels: true, padding: 12, nodeSpacing: 36, rankSpacing: 48 },
+      sequence: { actorMargin: 48, messageMargin: 36, mirrorActors: false }
+    });
+    window.mermaid.run({ querySelector: ".mermaid" }).then(function () {
+      sizeDiagrams();
+      window.addEventListener("resize", sizeDiagrams);
+    }).catch(function () {
+      sizeDiagrams();
+    });
   }
 })();

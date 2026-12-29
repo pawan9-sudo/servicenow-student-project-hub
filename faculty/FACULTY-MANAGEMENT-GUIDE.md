@@ -22,7 +22,7 @@ Exactly 15 students. Exactly 15 projects. Student N receives Project N only.
 | Student 15 | Project 15 Incident Resolution Assistant |
 
 ## How to run the cohort
-1. Share the central website URL.
+1. Share the central website URL: https://pawan9-sudo.github.io/servicenow-student-project-hub/
 2. Tell each student their slot number.
 3. The student opens that project page and downloads that package.
 4. The student builds in their own PDI, records test results, and publishes to their own GitHub account.

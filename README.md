@@ -32,6 +32,13 @@ Each of 15 students receives one different project. Packages are isolated.
 - `faculty/` faculty guide and assignment CSV
 - `scripts/` build, validate and GitHub helper
 
+## Published site
+
+- Website: https://pawan9-sudo.github.io/servicenow-student-project-hub/
+- Repository: https://github.com/pawan9-sudo/servicenow-student-project-hub
+- Project pages: `https://pawan9-sudo.github.io/servicenow-student-project-hub/projects/project-01.html` through `project-15.html`
+- Packages: `https://pawan9-sudo.github.io/servicenow-student-project-hub/downloads/Student-01-Project-01.zip` through `Student-15-Project-15.zip`
+
 ## Status
 
 Source scripts were syntax-checked. They have not been run in a ServiceNow instance. Do not claim runtime success without student or faculty PDI evidence.
