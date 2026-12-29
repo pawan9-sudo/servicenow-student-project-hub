@@ -122,10 +122,9 @@ def readme(s: dict) -> str:
                    for i in sorted((SITE / "readmes" / f"project-{s['n']}" / "images").glob("*.png")) if i.stem != "banner")
     return (f'<div class="desc"><h3>GitHub README</h3>'
             f'<img class="readme-banner" src="{base}/images/banner.png" alt="{esc(s["title"])} banner" loading="lazy">'
-            f'<p>This README is already inside your ZIP as {code("README.md")}. If you paste it yourself, also upload the {code("images")} folder from the ZIP so the pictures show. '
-            'Add your name, and fill in test results and screenshots after you test the project.</p>'
+            f'<p>Click <strong>Copy README</strong> and paste it into {code("README.md")} on GitHub. The banner and diagrams show automatically. Add your name, and fill in test results and screenshots after testing.</p>'
             f'<p><button type="button" class="btn btn-navy" data-readme="{base}/README.md">Copy README</button> '
-            f'<a class="btn btn-line" href="{base}/README.md" download="README.md">Download README.md</a></p>'
+            f'<a class="btn btn-line" href="{base}/README.md" target="_blank" rel="noopener">View README text</a></p>'
             f'<details class="more"><summary>Preview diagrams</summary><div class="readme-imgs">{imgs}</div></details></div>')
 
 

@@ -1,4 +1,4 @@
-<p align="center"><img src="images/banner.png" alt="CMDB and CI Relationship Management" width="900"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-09/images/banner.png" alt="CMDB and CI Relationship Management" width="900"></p>
 
 # CMDB and CI Relationship Management
 
@@ -25,7 +25,6 @@
 - [Deployment](#deployment)
 - [Demonstration](#demonstration)
 - [Limitations and future work](#limitations-and-future-work)
-- [Repository structure](#repository-structure)
 - [Disclaimer](#disclaimer)
 
 ## Overview
@@ -71,15 +70,15 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### System architecture
 
-<p align="center"><img src="images/system.png" alt="System architecture" width="849"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-09/images/system.png" alt="System architecture" width="849"></p>
 
 ### Workflow
 
-<p align="center"><img src="images/workflow.png" alt="Workflow" width="239"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-09/images/workflow.png" alt="Workflow" width="239"></p>
 
 ### Data flow
 
-<p align="center"><img src="images/data-flow.png" alt="Data flow" width="888"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-09/images/data-flow.png" alt="Data flow" width="888"></p>
 
 ## Data model
 
@@ -92,7 +91,7 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### Relationships
 
-<p align="center"><img src="images/tables.png" alt="Table relationships" width="435"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-09/images/tables.png" alt="Table relationships" width="435"></p>
 
 ## Setup and installation
 
@@ -121,9 +120,9 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 | File | Where and when it runs |
 |---|---|
-| [CIImpact.js](src/script-includes/CIImpact.js) | Script Include · Name: CIImpact |
-| [test_impact.js](src/scripts/test_impact.js) | Scripts - Background (PDI only). Replace the CI name with yours. |
-| [ire_load.js](src/scripts/ire_load.js) | Advanced, Scripts - Background. Verify the discovery source value exists on your instance. |
+| `src/script-includes/CIImpact.js` | Script Include · Name: CIImpact |
+| `src/scripts/test_impact.js` | Scripts - Background (PDI only). Replace the CI name with yours. |
+| `src/scripts/ire_load.js` | Advanced, Scripts - Background. Verify the discovery source value exists on your instance. |
 
 ### Flow Designer
 
@@ -353,21 +352,6 @@ These tasks can also be created as GitHub Issues.
 ### Future work
 
 Start only after all MVP tests pass. Add one improvement that addresses a limitation below.
-
-## Repository structure
-
-```text
-├── README.md        This document
-├── images/          Banner and architecture diagrams
-├── diagrams/        Mermaid source for the diagrams
-├── src/             ServiceNow scripts and configuration
-├── sample-data/     Fictitious test data
-├── docs/            Detailed guides, tests and checklists
-├── screenshots/     Evidence from the PDI
-├── deployment/      Update set export notes
-├── scripts/         GitHub publishing helper
-└── original-source/ Original course material
-```
 
 ## Disclaimer
 

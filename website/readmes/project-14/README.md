@@ -1,4 +1,4 @@
-<p align="center"><img src="images/banner.png" alt="Vulnerability Remediation Management" width="900"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-14/images/banner.png" alt="Vulnerability Remediation Management" width="900"></p>
 
 # Vulnerability Remediation Management
 
@@ -25,7 +25,6 @@
 - [Deployment](#deployment)
 - [Demonstration](#demonstration)
 - [Limitations and future work](#limitations-and-future-work)
-- [Repository structure](#repository-structure)
 - [Disclaimer](#disclaimer)
 
 ## Overview
@@ -71,19 +70,19 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### System architecture
 
-<p align="center"><img src="images/system.png" alt="System architecture" width="849"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-14/images/system.png" alt="System architecture" width="849"></p>
 
 ### Workflow
 
-<p align="center"><img src="images/workflow.png" alt="Workflow" width="255"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-14/images/workflow.png" alt="Workflow" width="255"></p>
 
 ### Data flow
 
-<p align="center"><img src="images/data-flow.png" alt="Data flow" width="878"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-14/images/data-flow.png" alt="Data flow" width="878"></p>
 
 ### Integration flow
 
-<p align="center"><img src="images/integration.png" alt="Integration flow" width="660"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-14/images/integration.png" alt="Integration flow" width="660"></p>
 
 ## Data model
 
@@ -93,7 +92,7 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### Relationships
 
-<p align="center"><img src="images/tables.png" alt="Table relationships" width="426"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-14/images/tables.png" alt="Table relationships" width="426"></p>
 
 ## Setup and installation
 
@@ -123,9 +122,9 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 | File | Where and when it runs |
 |---|---|
-| [set_due_and_group.js](src/business-rules/set_due_and_group.js) | Business Rule · Table: u_vuln_finding · When: before · Insert |
-| [require_evidence.js](src/business-rules/require_evidence.js) | Business Rule · Table: u_vuln_finding · When: before · Update · Condition: State changes to 3 (Closed Complete) |
-| [overdue_job.js](src/scripts/overdue_job.js) | Scheduled Script Execution · Daily |
+| `src/business-rules/set_due_and_group.js` | Business Rule · Table: u_vuln_finding · When: before · Insert |
+| `src/business-rules/require_evidence.js` | Business Rule · Table: u_vuln_finding · When: before · Update · Condition: State changes to 3 (Closed Complete) |
+| `src/scripts/overdue_job.js` | Scheduled Script Execution · Daily |
 
 ### Flow Designer
 
@@ -344,21 +343,6 @@ These tasks can also be created as GitHub Issues.
 ### Future work
 
 Start only after all MVP tests pass. Add one improvement that addresses a limitation below.
-
-## Repository structure
-
-```text
-├── README.md        This document
-├── images/          Banner and architecture diagrams
-├── diagrams/        Mermaid source for the diagrams
-├── src/             ServiceNow scripts and configuration
-├── sample-data/     Fictitious test data
-├── docs/            Detailed guides, tests and checklists
-├── screenshots/     Evidence from the PDI
-├── deployment/      Update set export notes
-├── scripts/         GitHub publishing helper
-└── original-source/ Original course material
-```
 
 ## Disclaimer
 

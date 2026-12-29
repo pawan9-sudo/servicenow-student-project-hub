@@ -1,4 +1,4 @@
-<p align="center"><img src="images/banner.png" alt="AI-Powered Incident Resolution Assistant" width="900"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-15/images/banner.png" alt="AI-Powered Incident Resolution Assistant" width="900"></p>
 
 # AI-Powered Incident Resolution Assistant
 
@@ -25,7 +25,6 @@
 - [Deployment](#deployment)
 - [Demonstration](#demonstration)
 - [Limitations and future work](#limitations-and-future-work)
-- [Repository structure](#repository-structure)
 - [Disclaimer](#disclaimer)
 
 ## Overview
@@ -71,19 +70,19 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### System architecture
 
-<p align="center"><img src="images/system.png" alt="System architecture" width="849"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-15/images/system.png" alt="System architecture" width="849"></p>
 
 ### Workflow
 
-<p align="center"><img src="images/workflow.png" alt="Workflow" width="311"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-15/images/workflow.png" alt="Workflow" width="311"></p>
 
 ### Data flow
 
-<p align="center"><img src="images/data-flow.png" alt="Data flow" width="830"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-15/images/data-flow.png" alt="Data flow" width="830"></p>
 
 ### Integration flow
 
-<p align="center"><img src="images/integration.png" alt="Integration flow" width="724"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-15/images/integration.png" alt="Integration flow" width="724"></p>
 
 ## Data model
 
@@ -94,7 +93,7 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### Relationships
 
-<p align="center"><img src="images/tables.png" alt="Table relationships" width="216"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-15/images/tables.png" alt="Table relationships" width="216"></p>
 
 ## Setup and installation
 
@@ -123,10 +122,10 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 | File | Where and when it runs |
 |---|---|
-| [ResolutionAssistant.js](src/script-includes/ResolutionAssistant.js) | Script Include · Name: ResolutionAssistant · Depends on DuplicateMatcher |
-| [ui_action_suggest.js](src/scripts/ui_action_suggest.js) | UI Action · Table: incident · Name: Suggest resolution · Form button · Condition: gs.hasRole('itil') |
-| [llm_draft.js](src/rest/llm_draft.js) | Advanced extension. Adapt payload and parsing to your provider's documentation. |
-| [DuplicateMatcher.js](src/script-includes/DuplicateMatcher.js) | Script Include · Name: DuplicateMatcher |
+| `src/script-includes/ResolutionAssistant.js` | Script Include · Name: ResolutionAssistant · Depends on DuplicateMatcher |
+| `src/scripts/ui_action_suggest.js` | UI Action · Table: incident · Name: Suggest resolution · Form button · Condition: gs.hasRole('itil') |
+| `src/rest/llm_draft.js` | Advanced extension. Adapt payload and parsing to your provider's documentation. |
+| `src/script-includes/DuplicateMatcher.js` | Script Include · Name: DuplicateMatcher |
 
 ### Flow Designer
 
@@ -432,21 +431,6 @@ These tasks can also be created as GitHub Issues.
 ### Future work
 
 Start only after all MVP tests pass. Add one improvement that addresses a limitation below.
-
-## Repository structure
-
-```text
-├── README.md        This document
-├── images/          Banner and architecture diagrams
-├── diagrams/        Mermaid source for the diagrams
-├── src/             ServiceNow scripts and configuration
-├── sample-data/     Fictitious test data
-├── docs/            Detailed guides, tests and checklists
-├── screenshots/     Evidence from the PDI
-├── deployment/      Update set export notes
-├── scripts/         GitHub publishing helper
-└── original-source/ Original course material
-```
 
 ## Disclaimer
 

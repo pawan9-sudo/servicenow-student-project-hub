@@ -1,4 +1,4 @@
-<p align="center"><img src="images/banner.png" alt="SLA Monitoring and Escalation" width="900"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-03/images/banner.png" alt="SLA Monitoring and Escalation" width="900"></p>
 
 # SLA Monitoring and Escalation
 
@@ -25,7 +25,6 @@
 - [Deployment](#deployment)
 - [Demonstration](#demonstration)
 - [Limitations and future work](#limitations-and-future-work)
-- [Repository structure](#repository-structure)
 - [Disclaimer](#disclaimer)
 
 ## Overview
@@ -71,15 +70,15 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### System architecture
 
-<p align="center"><img src="images/system.png" alt="System architecture" width="849"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-03/images/system.png" alt="System architecture" width="849"></p>
 
 ### Workflow
 
-<p align="center"><img src="images/workflow.png" alt="Workflow" width="275"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-03/images/workflow.png" alt="Workflow" width="275"></p>
 
 ### Data flow
 
-<p align="center"><img src="images/data-flow.png" alt="Data flow" width="861"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-03/images/data-flow.png" alt="Data flow" width="861"></p>
 
 ## Data model
 
@@ -91,7 +90,7 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### Relationships
 
-<p align="center"><img src="images/tables.png" alt="Table relationships" width="402"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-03/images/tables.png" alt="Table relationships" width="402"></p>
 
 ## Setup and installation
 
@@ -121,7 +120,7 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 | File | Where and when it runs |
 |---|---|
-| [sla_escalation_job.js](src/scripts/sla_escalation_job.js) | Scheduled Script Execution (sysauto_script) · Run: Periodically, every 15 minutes |
+| `src/scripts/sla_escalation_job.js` | Scheduled Script Execution (sysauto_script) · Run: Periodically, every 15 minutes |
 
 ### Flow Designer
 
@@ -310,21 +309,6 @@ These tasks can also be created as GitHub Issues.
 ### Future work
 
 Start only after all MVP tests pass. Add one improvement that addresses a limitation below.
-
-## Repository structure
-
-```text
-├── README.md        This document
-├── images/          Banner and architecture diagrams
-├── diagrams/        Mermaid source for the diagrams
-├── src/             ServiceNow scripts and configuration
-├── sample-data/     Fictitious test data
-├── docs/            Detailed guides, tests and checklists
-├── screenshots/     Evidence from the PDI
-├── deployment/      Update set export notes
-├── scripts/         GitHub publishing helper
-└── original-source/ Original course material
-```
 
 ## Disclaimer
 

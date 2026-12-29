@@ -131,7 +131,7 @@
       } else {
         copy = text.then(function (t) { return navigator.clipboard.writeText(t); });
       }
-      copy.then(function () { done("Copied"); }, function () { done("Use Download instead"); });
+      copy.then(function () { done("Copied"); }, function () { done("Open View README text"); });
     });
   });
 

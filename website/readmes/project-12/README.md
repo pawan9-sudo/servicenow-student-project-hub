@@ -1,4 +1,4 @@
-<p align="center"><img src="images/banner.png" alt="Data Import and Transformation Engine" width="900"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-12/images/banner.png" alt="Data Import and Transformation Engine" width="900"></p>
 
 # Data Import and Transformation Engine
 
@@ -25,7 +25,6 @@
 - [Deployment](#deployment)
 - [Demonstration](#demonstration)
 - [Limitations and future work](#limitations-and-future-work)
-- [Repository structure](#repository-structure)
 - [Disclaimer](#disclaimer)
 
 ## Overview
@@ -72,15 +71,15 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### System architecture
 
-<p align="center"><img src="images/system.png" alt="System architecture" width="849"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-12/images/system.png" alt="System architecture" width="849"></p>
 
 ### Workflow
 
-<p align="center"><img src="images/workflow.png" alt="Workflow" width="224"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-12/images/workflow.png" alt="Workflow" width="224"></p>
 
 ### Data flow
 
-<p align="center"><img src="images/data-flow.png" alt="Data flow" width="894"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-12/images/data-flow.png" alt="Data flow" width="894"></p>
 
 ## Data model
 
@@ -91,7 +90,7 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### Relationships
 
-<p align="center"><img src="images/tables.png" alt="Table relationships" width="431"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-12/images/tables.png" alt="Table relationships" width="431"></p>
 
 ## Setup and installation
 
@@ -121,8 +120,8 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 | File | Where and when it runs |
 |---|---|
-| [transform_onBefore.js](src/scripts/transform_onBefore.js) | Transform Script · When: onBefore |
-| [transform_onAfter.js](src/scripts/transform_onAfter.js) | Transform Script · When: onAfter · Links the owner by email |
+| `src/scripts/transform_onBefore.js` | Transform Script · When: onBefore |
+| `src/scripts/transform_onAfter.js` | Transform Script · When: onAfter · Links the owner by email |
 
 ### Flow Designer
 
@@ -320,21 +319,6 @@ These tasks can also be created as GitHub Issues.
 ### Future work
 
 Start only after all MVP tests pass. Add one improvement that addresses a limitation below.
-
-## Repository structure
-
-```text
-├── README.md        This document
-├── images/          Banner and architecture diagrams
-├── diagrams/        Mermaid source for the diagrams
-├── src/             ServiceNow scripts and configuration
-├── sample-data/     Fictitious test data
-├── docs/            Detailed guides, tests and checklists
-├── screenshots/     Evidence from the PDI
-├── deployment/      Update set export notes
-├── scripts/         GitHub publishing helper
-└── original-source/ Original course material
-```
 
 ## Disclaimer
 

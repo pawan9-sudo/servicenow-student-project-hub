@@ -1,4 +1,4 @@
-<p align="center"><img src="images/banner.png" alt="Hardware Request Service Catalog" width="900"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-06/images/banner.png" alt="Hardware Request Service Catalog" width="900"></p>
 
 # Hardware Request Service Catalog
 
@@ -25,7 +25,6 @@
 - [Deployment](#deployment)
 - [Demonstration](#demonstration)
 - [Limitations and future work](#limitations-and-future-work)
-- [Repository structure](#repository-structure)
 - [Disclaimer](#disclaimer)
 
 ## Overview
@@ -71,15 +70,15 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### System architecture
 
-<p align="center"><img src="images/system.png" alt="System architecture" width="849"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-06/images/system.png" alt="System architecture" width="849"></p>
 
 ### Workflow
 
-<p align="center"><img src="images/workflow.png" alt="Workflow" width="217"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-06/images/workflow.png" alt="Workflow" width="217"></p>
 
 ### Data flow
 
-<p align="center"><img src="images/data-flow.png" alt="Data flow" width="860"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-06/images/data-flow.png" alt="Data flow" width="860"></p>
 
 ## Data model
 
@@ -91,7 +90,7 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### Relationships
 
-<p align="center"><img src="images/tables.png" alt="Table relationships" width="401"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-06/images/tables.png" alt="Table relationships" width="401"></p>
 
 ## Setup and installation
 
@@ -120,8 +119,8 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 | File | Where and when it runs |
 |---|---|
-| [validate_quantity.js](src/client-scripts/validate_quantity.js) | Catalog Client Script · Item: Hardware Request · Type: onChange · Variable: qty |
-| [enforce_quantity.js](src/business-rules/enforce_quantity.js) | Business Rule · Table: sc_req_item · When: before · Insert · Condition: Item is Hardware Request |
+| `src/client-scripts/validate_quantity.js` | Catalog Client Script · Item: Hardware Request · Type: onChange · Variable: qty |
+| `src/business-rules/enforce_quantity.js` | Business Rule · Table: sc_req_item · When: before · Insert · Condition: Item is Hardware Request |
 
 ### Flow Designer
 
@@ -309,21 +308,6 @@ These tasks can also be created as GitHub Issues.
 ### Future work
 
 Start only after all MVP tests pass. Add one improvement that addresses a limitation below.
-
-## Repository structure
-
-```text
-├── README.md        This document
-├── images/          Banner and architecture diagrams
-├── diagrams/        Mermaid source for the diagrams
-├── src/             ServiceNow scripts and configuration
-├── sample-data/     Fictitious test data
-├── docs/            Detailed guides, tests and checklists
-├── screenshots/     Evidence from the PDI
-├── deployment/      Update set export notes
-├── scripts/         GitHub publishing helper
-└── original-source/ Original course material
-```
 
 ## Disclaimer
 

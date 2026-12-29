@@ -1,4 +1,4 @@
-<p align="center"><img src="images/banner.png" alt="Role-Based Access Control and ACL Security" width="900"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-13/images/banner.png" alt="Role-Based Access Control and ACL Security" width="900"></p>
 
 # Role-Based Access Control and ACL Security
 
@@ -25,7 +25,6 @@
 - [Deployment](#deployment)
 - [Demonstration](#demonstration)
 - [Limitations and future work](#limitations-and-future-work)
-- [Repository structure](#repository-structure)
 - [Disclaimer](#disclaimer)
 
 ## Overview
@@ -72,15 +71,15 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### System architecture
 
-<p align="center"><img src="images/system.png" alt="System architecture" width="849"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-13/images/system.png" alt="System architecture" width="849"></p>
 
 ### Workflow
 
-<p align="center"><img src="images/workflow.png" alt="Workflow" width="237"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-13/images/workflow.png" alt="Workflow" width="237"></p>
 
 ### Data flow
 
-<p align="center"><img src="images/data-flow.png" alt="Data flow" width="866"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-13/images/data-flow.png" alt="Data flow" width="866"></p>
 
 ## Data model
 
@@ -91,7 +90,7 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### Relationships
 
-<p align="center"><img src="images/tables.png" alt="Table relationships" width="657"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-13/images/tables.png" alt="Table relationships" width="657"></p>
 
 ## Setup and installation
 
@@ -120,8 +119,8 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 | File | Where and when it runs |
 |---|---|
-| [read_case.js](src/acl/read_case.js) | ACL script · Table: u_conf_case · Operations: read, write · Requires role: u_case_user |
-| [before_query.js](src/business-rules/before_query.js) | Business Rule · Table: u_conf_case · When: before · Query · Keeps lists clean; does not replace ACLs |
+| `src/acl/read_case.js` | ACL script · Table: u_conf_case · Operations: read, write · Requires role: u_case_user |
+| `src/business-rules/before_query.js` | Business Rule · Table: u_conf_case · When: before · Query · Keeps lists clean; does not replace ACLs |
 
 ### Flow Designer
 
@@ -305,21 +304,6 @@ These tasks can also be created as GitHub Issues.
 ### Future work
 
 Start only after all MVP tests pass. Add one improvement that addresses a limitation below.
-
-## Repository structure
-
-```text
-├── README.md        This document
-├── images/          Banner and architecture diagrams
-├── diagrams/        Mermaid source for the diagrams
-├── src/             ServiceNow scripts and configuration
-├── sample-data/     Fictitious test data
-├── docs/            Detailed guides, tests and checklists
-├── screenshots/     Evidence from the PDI
-├── deployment/      Update set export notes
-├── scripts/         GitHub publishing helper
-└── original-source/ Original course material
-```
 
 ## Disclaimer
 

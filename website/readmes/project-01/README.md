@@ -1,4 +1,4 @@
-<p align="center"><img src="images/banner.png" alt="Enterprise ITSM Incident Management" width="900"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-01/images/banner.png" alt="Enterprise ITSM Incident Management" width="900"></p>
 
 # Enterprise ITSM Incident Management
 
@@ -25,7 +25,6 @@
 - [Deployment](#deployment)
 - [Demonstration](#demonstration)
 - [Limitations and future work](#limitations-and-future-work)
-- [Repository structure](#repository-structure)
 - [Disclaimer](#disclaimer)
 
 ## Overview
@@ -71,15 +70,15 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### System architecture
 
-<p align="center"><img src="images/system.png" alt="System architecture" width="849"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-01/images/system.png" alt="System architecture" width="849"></p>
 
 ### Workflow
 
-<p align="center"><img src="images/workflow.png" alt="Workflow" width="292"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-01/images/workflow.png" alt="Workflow" width="292"></p>
 
 ### Data flow
 
-<p align="center"><img src="images/data-flow.png" alt="Data flow" width="830"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-01/images/data-flow.png" alt="Data flow" width="830"></p>
 
 ## Data model
 
@@ -90,7 +89,7 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### Relationships
 
-<p align="center"><img src="images/tables.png" alt="Table relationships" width="426"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-01/images/tables.png" alt="Table relationships" width="426"></p>
 
 ## Setup and installation
 
@@ -118,10 +117,10 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 | File | Where and when it runs |
 |---|---|
-| [validate_resolution.js](src/business-rules/validate_resolution.js) | Business Rule · Table: incident · When: before · Insert, Update · Order: 100 · Filter: State changes to Resolved |
-| [IncidentUtilsAjax.js](src/script-includes/IncidentUtilsAjax.js) | Script Include · Name: IncidentUtilsAjax · Client callable: true · Accessible from: This application scope only |
-| [vip_caller_warning.js](src/client-scripts/vip_caller_warning.js) | Client Script · Table: incident · Type: onChange · Field: caller_id |
-| [ui_policy.md](src/scripts/ui_policy.md) | UI Policy |
+| `src/business-rules/validate_resolution.js` | Business Rule · Table: incident · When: before · Insert, Update · Order: 100 · Filter: State changes to Resolved |
+| `src/script-includes/IncidentUtilsAjax.js` | Script Include · Name: IncidentUtilsAjax · Client callable: true · Accessible from: This application scope only |
+| `src/client-scripts/vip_caller_warning.js` | Client Script · Table: incident · Type: onChange · Field: caller_id |
+| `src/scripts/ui_policy.md` | UI Policy |
 
 ### Flow Designer
 
@@ -348,21 +347,6 @@ These tasks can also be created as GitHub Issues.
 ### Future work
 
 Start only after all MVP tests pass. Add one improvement that addresses a limitation below.
-
-## Repository structure
-
-```text
-├── README.md        This document
-├── images/          Banner and architecture diagrams
-├── diagrams/        Mermaid source for the diagrams
-├── src/             ServiceNow scripts and configuration
-├── sample-data/     Fictitious test data
-├── docs/            Detailed guides, tests and checklists
-├── screenshots/     Evidence from the PDI
-├── deployment/      Update set export notes
-├── scripts/         GitHub publishing helper
-└── original-source/ Original course material
-```
 
 ## Disclaimer
 

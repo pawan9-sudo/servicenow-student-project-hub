@@ -225,7 +225,12 @@ def main() -> None:
         if web.exists():
             shutil.rmtree(web)
         shutil.copytree(d / "images", web / "images")
-        (web / "README.md").write_text(text, encoding="utf-8")
+        # The copy-paste version uses absolute links so it works in an empty repository.
+        paste = text.replace('src="images/', f'src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-{n}/images/')
+        paste = re.sub(r"\[([^\]]+)\]\((src/[^)]+)\)", r"`\2`", paste)
+        paste = re.sub(r"## Repository structure.*?(?=## Disclaimer)", "", paste, flags=re.S)
+        paste = paste.replace("- [Repository structure](#repository-structure)\n", "")
+        (web / "README.md").write_text(paste, encoding="utf-8")
         name = f"Student-{n}-Project-{n}"
         z = ROOT / "student-packages" / f"{name}.zip"
         with zipfile.ZipFile(z, "w", compression=zipfile.ZIP_DEFLATED) as zf:

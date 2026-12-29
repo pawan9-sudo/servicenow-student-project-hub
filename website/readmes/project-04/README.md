@@ -1,4 +1,4 @@
-<p align="center"><img src="images/banner.png" alt="Employee Onboarding and Offboarding" width="900"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-04/images/banner.png" alt="Employee Onboarding and Offboarding" width="900"></p>
 
 # Employee Onboarding and Offboarding
 
@@ -25,7 +25,6 @@
 - [Deployment](#deployment)
 - [Demonstration](#demonstration)
 - [Limitations and future work](#limitations-and-future-work)
-- [Repository structure](#repository-structure)
 - [Disclaimer](#disclaimer)
 
 ## Overview
@@ -71,15 +70,15 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### System architecture
 
-<p align="center"><img src="images/system.png" alt="System architecture" width="849"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-04/images/system.png" alt="System architecture" width="849"></p>
 
 ### Workflow
 
-<p align="center"><img src="images/workflow.png" alt="Workflow" width="253"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-04/images/workflow.png" alt="Workflow" width="253"></p>
 
 ### Data flow
 
-<p align="center"><img src="images/data-flow.png" alt="Data flow" width="900"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-04/images/data-flow.png" alt="Data flow" width="900"></p>
 
 ## Data model
 
@@ -91,7 +90,7 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 ### Relationships
 
-<p align="center"><img src="images/tables.png" alt="Table relationships" width="503"></p>
+<p align="center"><img src="https://pawan9-sudo.github.io/servicenow-student-project-hub/readmes/project-04/images/tables.png" alt="Table relationships" width="503"></p>
 
 ## Setup and installation
 
@@ -120,9 +119,9 @@ _A = native platform, B = custom development, C = licensed product, D = external
 
 | File | Where and when it runs |
 |---|---|
-| [LifecycleTasks.js](src/script-includes/LifecycleTasks.js) | Script Include · Name: LifecycleTasks |
-| [create_lifecycle_tasks.js](src/business-rules/create_lifecycle_tasks.js) | Business Rule · Table: u_lifecycle_request · When: after · Insert |
-| [block_early_close.js](src/business-rules/block_early_close.js) | Business Rule · Table: u_lifecycle_request · When: before · Update · Condition: State changes to 3 (Closed Complete) |
+| `src/script-includes/LifecycleTasks.js` | Script Include · Name: LifecycleTasks |
+| `src/business-rules/create_lifecycle_tasks.js` | Business Rule · Table: u_lifecycle_request · When: after · Insert |
+| `src/business-rules/block_early_close.js` | Business Rule · Table: u_lifecycle_request · When: before · Update · Condition: State changes to 3 (Closed Complete) |
 
 ### Flow Designer
 
@@ -349,21 +348,6 @@ These tasks can also be created as GitHub Issues.
 ### Future work
 
 Start only after all MVP tests pass. Add one improvement that addresses a limitation below.
-
-## Repository structure
-
-```text
-├── README.md        This document
-├── images/          Banner and architecture diagrams
-├── diagrams/        Mermaid source for the diagrams
-├── src/             ServiceNow scripts and configuration
-├── sample-data/     Fictitious test data
-├── docs/            Detailed guides, tests and checklists
-├── screenshots/     Evidence from the PDI
-├── deployment/      Update set export notes
-├── scripts/         GitHub publishing helper
-└── original-source/ Original course material
-```
 
 ## Disclaimer
 
