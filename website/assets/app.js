@@ -94,6 +94,26 @@
     });
   });
 
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var text = btn.parentNode.querySelector(".desc-text");
+      function done(label) {
+        btn.textContent = label;
+        setTimeout(function () { btn.textContent = "Copy description"; }, 2000);
+      }
+      function selectText() {
+        var range = document.createRange();
+        range.selectNodeContents(text);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        done("Selected, press Copy");
+      }
+      if (!navigator.clipboard) return selectText();
+      navigator.clipboard.writeText(text.textContent).then(function () { done("Copied"); }, selectText);
+    });
+  });
+
   function sizeDiagrams() {
     document.querySelectorAll(".diagram").forEach(function (panel) {
       var svg = panel.querySelector("svg");

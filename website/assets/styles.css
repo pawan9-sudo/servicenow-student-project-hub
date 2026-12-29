@@ -457,3 +457,6 @@ table.data th, table.data td { border-bottom: 1px solid var(--line); text-align:
 .student .btn { margin: 4px 6px 4px 0; max-width: 100%; overflow-wrap: anywhere; }
 .more { background: var(--paper); border-radius: 12px; padding: 12px 16px; margin: 12px 0; }
 .more summary { cursor: pointer; font-weight: 700; font-size: 16px; }
+.desc { background: var(--orange-soft); border-radius: 12px; padding: 16px; margin: 16px 0; }
+.desc h3 { margin-top: 0; }
+.desc button { cursor: pointer; border: 0; }

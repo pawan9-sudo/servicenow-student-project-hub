@@ -11,6 +11,8 @@ import html
 import re
 from pathlib import Path
 
+from project_descriptions import DESCRIPTIONS
+
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "website"
 START, END = "<!-- student-steps -->", "<!-- /student-steps -->"
@@ -109,6 +111,11 @@ def steps(s: dict) -> str:
 <p class="hint">Never share your GitHub password or put a token in any file. The example scripts have not been run in a ServiceNow instance, so test and fix them in your PDI.</p>"""
 
 
+def description(s: dict) -> str:
+    return (f'<div class="desc"><h3>Project description</h3><p class="desc-text">{esc(DESCRIPTIONS[s["n"]])}</p>'
+            '<button type="button" class="btn btn-navy" data-copy>Copy description</button></div>')
+
+
 def insert_before(text: str, anchor: str, block: str) -> str:
     if anchor not in text:
         raise SystemExit(f"Anchor not found: {anchor}")
@@ -127,7 +134,7 @@ def update_project(s: dict) -> None:
                         '<a class="btn btn-ghost" href="#next-steps">What to do after download</a>')
     text = insert_before(text, '<a href="#title">', '<a href="#next-steps"><strong>Start here: next steps</strong></a>')
     block = (f'<section class="block steps" id="next-steps"><h2>Student {s["n"]}: what to do after download</h2>'
-             f'{steps(s)}<p><a href="../guides/student-github.html#student-{s["n"]}">Open these steps on the student guide page</a></p></section>')
+             f'{description(s)}{steps(s)}<p><a href="../guides/student-github.html#student-{s["n"]}">Open these steps on the student guide page</a></p></section>')
     text = insert_before(text, '<section class="block" id="title">', block)
     s["page"].write_text(text, encoding="utf-8")
 
@@ -139,9 +146,12 @@ def update_guide(items: list[dict]) -> None:
     cards = "\n".join(
         f'<details class="block steps student" id="student-{s["n"]}"><summary><span class="slot">Student {s["n"]}</span> '
         f'{esc(s["title"])}</summary><p><a class="btn btn-primary" href="../downloads/{s["zip"]}" download>Download {s["zip"]}</a> '
-        f'<a class="btn btn-line" href="../projects/project-{s["n"]}.html">Project page</a></p>{steps(s)}</details>'
+        f'<a class="btn btn-line" href="../projects/project-{s["n"]}.html">Project page</a></p>{description(s)}{steps(s)}</details>'
         for s in items
     )
+    all_desc = "".join(
+        f'<div class="desc"><h3>Project {s["n"]}: {esc(s["title"])}</h3><p class="desc-text">{esc(DESCRIPTIONS[s["n"]])}</p>'
+        '<button type="button" class="btn btn-navy" data-copy>Copy description</button></div>' for s in items)
     main = f"""<main id="main" class="section"><div class="wrap guide">
     <h1>Student guide: after download and GitHub publishing</h1>
     <p>Pick your student number below to see your own steps, scripts and repository name.</p>
@@ -153,9 +163,13 @@ def update_guide(items: list[dict]) -> None:
       <li>Create a repository in your own GitHub account with your assigned name.</li>
       <li>Upload the extracted files and send the repository link to faculty.</li>
     </ol></section>
+    <p><a class="btn btn-navy" href="#descriptions">See all 15 project descriptions</a></p>
     <h2>Choose your student number</h2>
     <nav class="jumps" aria-label="Student numbers">{jump}</nav>
     {cards}
+    <section class="block steps" id="descriptions"><h2>All project descriptions</h2>
+    <p>Copy a description to share it or to use it in a GitHub repository.</p>
+    {all_desc}</section>
   </div></main>"""
     text = re.sub(r'<main id="main".*?</main>', lambda m: main, text, count=1, flags=re.S)
     path.write_text(text, encoding="utf-8")
@@ -202,6 +216,10 @@ def main() -> None:
         t = page.read_text(encoding="utf-8")
         page.write_text(re.sub(r'(guides/student-github\.html"(?: aria-current="page")?)>GitHub guide<',
                                r"\1>Student guide<", t), encoding="utf-8")
+    body = "# Project descriptions\n\n" + "\n".join(
+        f"## Project {s['n']}: {s['title']}\n\n{DESCRIPTIONS[s['n']]}\n" for s in items)
+    for folder in (ROOT / "faculty", SITE / "guides"):
+        (folder / "PROJECT-DESCRIPTIONS.md").write_text(body, encoding="utf-8")
     print(f"Added student steps for {len(items)} students")
 
 
