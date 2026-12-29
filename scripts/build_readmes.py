@@ -15,15 +15,13 @@ import zipfile
 from pathlib import Path
 from urllib.parse import quote
 
+from project_challenges import CHALLENGES
 from project_descriptions import DESCRIPTIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "website"
 DIAGRAMS = [("system", "System architecture"), ("workflow", "Workflow"), ("data-flow", "Data flow"),
             ("integration", "Integration flow")]
-SHOTS = [("01-update-set", "Update set"), ("02-configuration", "Table or form configuration"),
-         ("03-script", "Script record"), ("04-security", "Security configuration"),
-         ("05-positive-test", "Positive test result"), ("06-negative-test", "Negative test result")]
 
 
 def read(p: Path) -> str:
@@ -149,8 +147,14 @@ _A = native platform, B = custom development, C = licensed product, D = external
 When all tests pass, the solution should meet these goals:
 
 """ + "\n".join(f"- {f}" for f in feats) + "\n\n**My observed outcome:** _Write two or three lines about what you saw in your instance._"))
-    S.append(("Screenshots", "Save your own screenshots in the `screenshots` folder with these file names, then remove the `<!--` and `-->` around each image line.\n\n" + "\n\n".join(
-        f"### {label}\n\n_Add `screenshots/{k}.png`_\n\n<!-- ![{label}](screenshots/{k}.png) -->" for k, label in SHOTS)))
+    challenges, (conf, scr, sec) = CHALLENGES[n]
+    pos = next(x for x in tests if x[1] == "Positive")
+    neg = next(x for x in tests if x[1] == "Negative")
+    shots = [("01-update-set", f"Update set `STU_{n}`"), ("02-configuration", conf), ("03-script", scr),
+             ("04-security", sec), ("05-positive-test", f"{pos[0]}: {pos[2]}"), ("06-negative-test", f"{neg[0]}: {neg[2]}")]
+    S.append(("Screenshots", "Screens to capture in the PDI. In the GitHub editor, drag each image under its caption.\n\n" + "\n\n".join(
+        f"**{i}. {label}**\n\n_Screenshot to be added (`{k}.png`)_" for i, (k, label) in enumerate(shots, 1))))
+    challenge_rows = "\n".join(f"| {i} | {c} | {w} | {s} |" for i, (c, w, s) in enumerate(challenges, 1))
     S.append(("Issues and troubleshooting", f"""### Common issues and fixes
 
 | Issue | Likely cause | Fix |
@@ -166,11 +170,11 @@ When all tests pass, the solution should meet these goals:
 
 {guide['Error handling']}
 
-### Issues I faced
+### Key challenges and solutions
 
-| # | Problem | Cause | Solution |
+| # | Challenge | Cause | Solution |
 |---|---|---|---|
-| 1 | _Add your issue_ | _Add the cause_ | _Add your fix_ |"""))
+{challenge_rows}"""))
     tasks = ["Set up the PDI and update set"] + items(guide["Steps"]) + ["Run all test cases and record results", "Add screenshots and finalise the README"]
     S.append(("Project tasks", "These tasks can also be created as GitHub Issues.\n\n" + "\n".join(f"- [ ] {t}" for t in tasks)))
     S.append(("Deployment", read(d / "deployment" / "README.md").split("\n", 1)[1].strip()))

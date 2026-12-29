@@ -227,43 +227,31 @@ When all tests pass, the solution should meet these goals:
 
 ## Screenshots
 
-Save your own screenshots in the `screenshots` folder with these file names, then remove the `<!--` and `-->` around each image line.
+Screens to capture in the PDI. In the GitHub editor, drag each image under its caption.
 
-### Update set
+**1. Update set `STU_10`**
 
-_Add `screenshots/01-update-set.png`_
+_Screenshot to be added (`01-update-set.png`)_
 
-<!-- ![Update set](screenshots/01-update-set.png) -->
+**2. Hardware asset record**
 
-### Table or form configuration
+_Screenshot to be added (`02-configuration.png`)_
 
-_Add `screenshots/02-configuration.png`_
+**3. Warranty scheduled job**
 
-<!-- ![Table or form configuration](screenshots/02-configuration.png) -->
+_Screenshot to be added (`03-script.png`)_
 
-### Script record
+**4. ACLs on `u_software_entitlement`**
 
-_Add `screenshots/03-script.png`_
+_Screenshot to be added (`04-security.png`)_
 
-<!-- ![Script record](screenshots/03-script.png) -->
+**5. TC01: Assign asset and set In use**
 
-### Security configuration
+_Screenshot to be added (`05-positive-test.png`)_
 
-_Add `screenshots/04-security.png`_
+**6. TC03: Set In use without owner**
 
-<!-- ![Security configuration](screenshots/04-security.png) -->
-
-### Positive test result
-
-_Add `screenshots/05-positive-test.png`_
-
-<!-- ![Positive test result](screenshots/05-positive-test.png) -->
-
-### Negative test result
-
-_Add `screenshots/06-negative-test.png`_
-
-<!-- ![Negative test result](screenshots/06-negative-test.png) -->
+_Screenshot to be added (`06-negative-test.png`)_
 
 ## Issues and troubleshooting
 
@@ -282,11 +270,13 @@ _Add `screenshots/06-negative-test.png`_
 
 Read messages shown on the form, then System Logs > System Log > All. Use Script Debugger for server scripts and the browser console for client scripts.
 
-### Issues I faced
+### Key challenges and solutions
 
-| # | Problem | Cause | Solution |
+| # | Challenge | Cause | Solution |
 |---|---|---|---|
-| 1 | _Add your issue_ | _Add the cause_ | _Add your fix_ |
+| 1 | A hardware asset cannot be created | No hardware model or model category exists | Create the model category and model first |
+| 2 | The owner check does not run | The condition does not match the In use state | Set the condition to `install_status = 1` |
+| 3 | No warranty event appears | The event is not registered or the asset has no assignee | Register `asset.warranty.expiring` and assign the test asset |
 
 ## Project tasks
 

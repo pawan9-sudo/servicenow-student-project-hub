@@ -213,43 +213,31 @@ When all tests pass, the solution should meet these goals:
 
 ## Screenshots
 
-Save your own screenshots in the `screenshots` folder with these file names, then remove the `<!--` and `-->` around each image line.
+Screens to capture in the PDI. In the GitHub editor, drag each image under its caption.
 
-### Update set
+**1. Update set `STU_03`**
 
-_Add `screenshots/01-update-set.png`_
+_Screenshot to be added (`01-update-set.png`)_
 
-<!-- ![Update set](screenshots/01-update-set.png) -->
+**2. P1 Resolution SLA definition**
 
-### Table or form configuration
+_Screenshot to be added (`02-configuration.png`)_
 
-_Add `screenshots/02-configuration.png`_
+**3. Escalation scheduled job**
 
-<!-- ![Table or form configuration](screenshots/02-configuration.png) -->
+_Screenshot to be added (`03-script.png`)_
 
-### Script record
+**4. ACLs on `u_sla_escalation_log`**
 
-_Add `screenshots/03-script.png`_
+_Screenshot to be added (`04-security.png`)_
 
-<!-- ![Script record](screenshots/03-script.png) -->
+**5. TC01: Create P1 incident**
 
-### Security configuration
+_Screenshot to be added (`05-positive-test.png`)_
 
-_Add `screenshots/04-security.png`_
+**6. TC03: Run the job again**
 
-<!-- ![Security configuration](screenshots/04-security.png) -->
-
-### Positive test result
-
-_Add `screenshots/05-positive-test.png`_
-
-<!-- ![Positive test result](screenshots/05-positive-test.png) -->
-
-### Negative test result
-
-_Add `screenshots/06-negative-test.png`_
-
-<!-- ![Negative test result](screenshots/06-negative-test.png) -->
+_Screenshot to be added (`06-negative-test.png`)_
 
 ## Issues and troubleshooting
 
@@ -268,11 +256,13 @@ _Add `screenshots/06-negative-test.png`_
 
 Read messages shown on the form, then System Logs > System Log > All. Use Script Debugger for server scripts and the browser console for client scripts.
 
-### Issues I faced
+### Key challenges and solutions
 
-| # | Problem | Cause | Solution |
+| # | Challenge | Cause | Solution |
 |---|---|---|---|
-| 1 | _Add your issue_ | _Add the cause_ | _Add your fix_ |
+| 1 | Repeated escalations for the same SLA | The scheduled job runs every 15 minutes | A log row in `u_sla_escalation_log` makes later runs skip that SLA |
+| 2 | No escalation is raised | The assignment group has no manager | Set a manager on the assignment group and check the system log |
+| 3 | Testing takes hours | The P1 SLA lasts 4 hours | Use a 10-minute test SLA and run the job with Execute Now |
 
 ## Project tasks
 

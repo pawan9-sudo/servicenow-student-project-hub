@@ -287,43 +287,31 @@ When all tests pass, the solution should meet these goals:
 
 ## Screenshots
 
-Save your own screenshots in the `screenshots` folder with these file names, then remove the `<!--` and `-->` around each image line.
+Screens to capture in the PDI. In the GitHub editor, drag each image under its caption.
 
-### Update set
+**1. Update set `STU_11`**
 
-_Add `screenshots/01-update-set.png`_
+_Screenshot to be added (`01-update-set.png`)_
 
-<!-- ![Update set](screenshots/01-update-set.png) -->
+**2. Scripted REST API resource**
 
-### Table or form configuration
+_Screenshot to be added (`02-configuration.png`)_
 
-_Add `screenshots/02-configuration.png`_
+**3. `PartnerClient` Script Include**
 
-<!-- ![Table or form configuration](screenshots/02-configuration.png) -->
+_Screenshot to be added (`03-script.png`)_
 
-### Script record
+**4. REST API ACL requiring `u_integration`**
 
-_Add `screenshots/03-script.png`_
+_Screenshot to be added (`04-security.png`)_
 
-<!-- ![Script record](screenshots/03-script.png) -->
+**5. TC01: POST new external id**
 
-### Security configuration
+_Screenshot to be added (`05-positive-test.png`)_
 
-_Add `screenshots/04-security.png`_
+**6. TC03: Omit short_description**
 
-<!-- ![Security configuration](screenshots/04-security.png) -->
-
-### Positive test result
-
-_Add `screenshots/05-positive-test.png`_
-
-<!-- ![Positive test result](screenshots/05-positive-test.png) -->
-
-### Negative test result
-
-_Add `screenshots/06-negative-test.png`_
-
-<!-- ![Negative test result](screenshots/06-negative-test.png) -->
+_Screenshot to be added (`06-negative-test.png`)_
 
 ## Issues and troubleshooting
 
@@ -342,11 +330,13 @@ _Add `screenshots/06-negative-test.png`_
 
 Read messages shown on the form, then System Logs > System Log > All. Use Script Debugger for server scripts and the browser console for client scripts.
 
-### Issues I faced
+### Key challenges and solutions
 
-| # | Problem | Cause | Solution |
+| # | Challenge | Cause | Solution |
 |---|---|---|---|
-| 1 | _Add your issue_ | _Add the cause_ | _Add your fix_ |
+| 1 | The API returns 403 | The integration user cannot create incidents | Give the user `u_integration` and the minimum access needed to create incidents |
+| 2 | Retries could create duplicate incidents | Monitoring tools resend requests | The API looks up `correlation_id` and returns the existing incident |
+| 3 | Outbound calls fail | The REST Message or method name differs from the script | Name them exactly `Partner API` and `post_update` |
 
 ## Project tasks
 

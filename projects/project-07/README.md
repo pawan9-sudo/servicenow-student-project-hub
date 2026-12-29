@@ -266,43 +266,31 @@ When all tests pass, the solution should meet these goals:
 
 ## Screenshots
 
-Save your own screenshots in the `screenshots` folder with these file names, then remove the `<!--` and `-->` around each image line.
+Screens to capture in the PDI. In the GitHub editor, drag each image under its caption.
 
-### Update set
+**1. Update set `STU_07`**
 
-_Add `screenshots/01-update-set.png`_
+_Screenshot to be added (`01-update-set.png`)_
 
-<!-- ![Update set](screenshots/01-update-set.png) -->
+**2. Change form showing risk score and reasons**
 
-### Table or form configuration
+_Screenshot to be added (`02-configuration.png`)_
 
-_Add `screenshots/02-configuration.png`_
+**3. `ChangeRiskCalculator` Script Include**
 
-<!-- ![Table or form configuration](screenshots/02-configuration.png) -->
+_Screenshot to be added (`03-script.png`)_
 
-### Script record
+**4. Field-level ACL on `u_risk_score`**
 
-_Add `screenshots/03-script.png`_
+_Screenshot to be added (`04-security.png`)_
 
-<!-- ![Script record](screenshots/03-script.png) -->
+**5. TC01: Normal change, critical CI, both plans**
 
-### Security configuration
+_Screenshot to be added (`05-positive-test.png`)_
 
-_Add `screenshots/04-security.png`_
+**6. TC03: Authorize score 90 without backout plan**
 
-<!-- ![Security configuration](screenshots/04-security.png) -->
-
-### Positive test result
-
-_Add `screenshots/05-positive-test.png`_
-
-<!-- ![Positive test result](screenshots/05-positive-test.png) -->
-
-### Negative test result
-
-_Add `screenshots/06-negative-test.png`_
-
-<!-- ![Negative test result](screenshots/06-negative-test.png) -->
+_Screenshot to be added (`06-negative-test.png`)_
 
 ## Issues and troubleshooting
 
@@ -321,11 +309,13 @@ _Add `screenshots/06-negative-test.png`_
 
 Read messages shown on the form, then System Logs > System Log > All. Use Script Debugger for server scripts and the browser console for client scripts.
 
-### Issues I faced
+### Key challenges and solutions
 
-| # | Problem | Cause | Solution |
+| # | Challenge | Cause | Solution |
 |---|---|---|---|
-| 1 | _Add your issue_ | _Add the cause_ | _Add your fix_ |
+| 1 | A high-risk change is not blocked | The Authorize state value differs, or the check runs before scoring | Confirm the state value and keep scoring at order 100 and the check at order 200 |
+| 2 | Scores are higher than expected during testing | An earlier unsuccessful change exists on the same CI | Test with a CI that has no failed changes |
+| 3 | Users could edit the score | Custom fields are editable by default | Restrict write access to the score fields with a field-level ACL |
 
 ## Project tasks
 

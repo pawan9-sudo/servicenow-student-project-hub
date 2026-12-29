@@ -213,43 +213,31 @@ When all tests pass, the solution should meet these goals:
 
 ## Screenshots
 
-Save your own screenshots in the `screenshots` folder with these file names, then remove the `<!--` and `-->` around each image line.
+Screens to capture in the PDI. In the GitHub editor, drag each image under its caption.
 
-### Update set
+**1. Update set `STU_06`**
 
-_Add `screenshots/01-update-set.png`_
+_Screenshot to be added (`01-update-set.png`)_
 
-<!-- ![Update set](screenshots/01-update-set.png) -->
+**2. Hardware Request catalog form**
 
-### Table or form configuration
+_Screenshot to be added (`02-configuration.png`)_
 
-_Add `screenshots/02-configuration.png`_
+**3. Quantity validation client script**
 
-<!-- ![Table or form configuration](screenshots/02-configuration.png) -->
+_Screenshot to be added (`03-script.png`)_
 
-### Script record
+**4. User Criteria on the catalog item**
 
-_Add `screenshots/03-script.png`_
+_Screenshot to be added (`04-security.png`)_
 
-<!-- ![Script record](screenshots/03-script.png) -->
+**5. TC01: Order one laptop**
 
-### Security configuration
+_Screenshot to be added (`05-positive-test.png`)_
 
-_Add `screenshots/04-security.png`_
+**6. TC03: Enter quantity 9**
 
-<!-- ![Security configuration](screenshots/04-security.png) -->
-
-### Positive test result
-
-_Add `screenshots/05-positive-test.png`_
-
-<!-- ![Positive test result](screenshots/05-positive-test.png) -->
-
-### Negative test result
-
-_Add `screenshots/06-negative-test.png`_
-
-<!-- ![Negative test result](screenshots/06-negative-test.png) -->
+_Screenshot to be added (`06-negative-test.png`)_
 
 ## Issues and troubleshooting
 
@@ -268,11 +256,13 @@ _Add `screenshots/06-negative-test.png`_
 
 Read messages shown on the form, then System Logs > System Log > All. Use Script Debugger for server scripts and the browser console for client scripts.
 
-### Issues I faced
+### Key challenges and solutions
 
-| # | Problem | Cause | Solution |
+| # | Challenge | Cause | Solution |
 |---|---|---|---|
-| 1 | _Add your issue_ | _Add the cause_ | _Add your fix_ |
+| 1 | Invalid quantities could reach the server | The client script runs only in the browser | A before Business Rule on `sc_req_item` enforces the same 1 to 5 limit |
+| 2 | The developer option stays hidden | The laptop choice value does not match the UI Policy condition | Use `laptop` as the choice value and check the Catalog UI Policy action |
+| 3 | The quantity check does not run | The variable name differs from `qty` | Name the variable exactly `qty` |
 
 ## Project tasks
 
