@@ -1,0 +1,4 @@
+erDiagram
+  sc_req_item ||--o{ sysapproval_approver : "needs"
+  sc_req_item ||--o{ sc_task : "fulfilled by"
+  u_business_application ||--o{ sc_req_item : "requested in"

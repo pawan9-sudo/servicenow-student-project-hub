@@ -1,0 +1,8 @@
+sequenceDiagram
+  participant E as External system
+  participant S as ServiceNow
+  E->>S: POST /incidents with OAuth token
+  S->>S: Validate and check external id
+  S-->>E: 201 or 200 with number
+  S->>E: Outbound update
+  E-->>S: Status code

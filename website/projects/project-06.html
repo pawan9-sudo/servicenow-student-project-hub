@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 06: Hardware Request Service Catalog | ServiceNow Industry Project Hub</title>
+  <meta name="description" content="ServiceNow Industry Project Hub for 15 assigned student projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="mark">SN</span>
+        <span>ServiceNow Industry Project Hub<small>15 STUDENTS · 15 PROJECTS</small></span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" data-nav>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#assignments">Assignments</a>
+        <a href="../faculty/index.html">Faculty</a>
+        <a href="../guides/student-github.html">GitHub guide</a>
+      </nav>
+    </div>
+  </header>
+  
+  <main id="main">
+    <section class="detail-hero">
+      <div class="wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / Project 06</div>
+        <div class="eyebrow"><i></i> STUDENT 06 · PROJECT 06 · CATALOG</div>
+        <h1>Hardware Request Service Catalog</h1>
+        <p>Employees need one place to request laptops and accessories.</p>
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="../downloads/Student-06-Project-06.zip" download>Download Project Package</a>
+          <a class="btn btn-ghost" href="../guides/student-github.html">GitHub publishing guide</a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap layout">
+      <aside class="toc" aria-label="Project sections">
+        <a href="#title">1. Project title</a>
+        <a href="#scenario">2. Business scenario</a>
+        <a href="#overview">3. Project overview</a>
+        <a href="#problem">4. Business problem</a>
+        <a href="#architecture">5. Technical architecture</a>
+        <a href="#modules">6. Modules involved</a>
+        <a href="#requirements">7. Functional requirements</a>
+        <a href="#tech">8. Technologies used</a>
+        <a href="#roadmap">9. Implementation roadmap</a>
+        <a href="#deliverables">10. Deliverables</a>
+        <a href="#testing">11. Testing requirements</a>
+        <a href="#resume">12. Resume description</a>
+        <a href="#download">13. Download</a>
+      </aside>
+      <div>
+        <section class="block" id="title"><h2>1. Project title</h2><p>Project 06: Hardware Request Service Catalog</p><p>Assigned to Student 06 only.</p></section>
+        <section class="block" id="scenario"><h2>2. Business scenario</h2><p>Employees need one place to request laptops and accessories.</p></section>
+        <section class="block" id="overview"><h2>3. Project overview</h2><p>Catalog item with variables, dynamic UI Policy, manager approval for laptops and a fulfilment task.</p><p>A (Service Catalog, Flow Designer) + B (scripts).</p><div class="chips"><span class="pill">Foundation</span><span class="pill navy">Catalog</span></div></section>
+        <section class="block" id="problem"><h2>4. Business problem</h2><p>Employees need one place to request laptops and accessories.</p></section>
+        <section class="block" id="architecture"><h2>5. Technical architecture</h2><h3>Data Flow</h3><div class="diagram"><pre class="mermaid">flowchart LR
+  I[&quot;Input&quot;] --&gt; V[&quot;Validate&quot;]
+  V --&gt;|valid| P[&quot;Process&quot;]
+  V --&gt;|invalid| E[&quot;Error message&quot;]
+  P --&gt; T[(&quot;sc_cat_item&quot;)]
+  T --&gt; R[&quot;Lists, reports, notifications&quot;]
+</pre></div><h3>System</h3><div class="diagram"><pre class="mermaid">flowchart LR
+  U[&quot;User or agent&quot;] --&gt; UI[&quot;Form, portal or catalog&quot;]
+  UI --&gt; L[&quot;Server logic and flows&quot;]
+  L --&gt; DB[(&quot;ServiceNow tables&quot;)]
+  L --&gt; N[&quot;Notifications and logs&quot;]
+  SEC[&quot;Roles and ACLs&quot;] -.-&gt; DB
+</pre></div><h3>Tables</h3><div class="diagram"><pre class="mermaid">erDiagram
+  sc_cat_item ||--o{ sc_req_item : &quot;ordered as&quot;
+  sc_request ||--o{ sc_req_item : &quot;contains&quot;
+  sc_req_item ||--o{ sc_task : &quot;fulfilled by&quot;
+</pre></div><h3>Workflow</h3><div class="diagram"><pre class="mermaid">flowchart TD
+  S0[&quot;Open catalog item&quot;]
+  S1[&quot;Fill variables&quot;]
+  S2[&quot;Submit&quot;]
+  S3[&quot;Laptop?&quot;]
+  S4[&quot;Manager approval&quot;]
+  S5[&quot;Fulfilment task&quot;]
+  S6[&quot;Delivered&quot;]
+  S0 --&gt; S1
+  S1 --&gt; S2
+  S2 --&gt; S3
+  S3 --&gt; S4
+  S4 --&gt; S5
+  S5 --&gt; S6
+</pre></div><div class='table-wrap'><table class='data'><thead><tr><th>Table</th><th>Type</th><th>Fields</th></tr></thead><tbody><tr><td>`sc_cat_item`</td><td>Native</td><td>name, category, flow_designer_flow</td></tr><tr><td>`sc_req_item`</td><td>Native</td><td>quantity, stage</td></tr><tr><td>`sc_task`</td><td>Native</td><td>request_item, assignment_group</td></tr></tbody></table></div></section>
+        <section class="block" id="modules"><h2>6. Modules involved</h2><ul><li>Service Catalog</li><li>Flow Designer</li></ul></section>
+        <section class="block" id="requirements"><h2>7. Functional requirements</h2><ul><li>Choose hardware type, quantity and reason</li><li>Quantity 1 to 5</li><li>Developer laptop option appears only for laptops</li><li>Laptop requests need manager approval</li></ul><h3>Limitations</h3><ul><li>No stock check; combine with project 10 as an extension</li><li>Server rule reads variables at insert; verify this in your release</li></ul></section>
+        <section class="block" id="tech"><h2>8. Technologies used</h2><ul><li>Catalog items</li><li>Variables</li><li>Catalog UI Policy</li><li>Flow Designer</li><li>ServiceNow PDI</li><li>JavaScript</li><li>GitHub</li></ul></section>
+        <section class="block" id="roadmap"><h2>9. Implementation roadmap</h2><ol><li>Service Catalog &gt; Maintain Items: create `Hardware Request`</li><li>Variables: hardware_type (Select Box: laptop, monitor, keyboard), developer_spec (CheckBox), qty (Single Line Text), reason (Multi-line)</li><li>Catalog UI Policy: hardware_type is laptop shows developer_spec</li><li>Add client script, flow and Business Rule</li></ol><p>The downloadable package contains the copy-paste scripts and the full configuration guide.</p></section>
+        <section class="block" id="deliverables"><h2>10. Deliverables</h2><ul><li>Configured project in your own PDI</li><li>Completed test cases with your actual results</li><li>Your own screenshots</li><li>GitHub repository servicenow-project-06-hardware-service-catalog</li><li>Resume and LinkedIn text based on tested work</li></ul></section>
+        <section class="block" id="testing"><h2>11. Testing requirements</h2><div class="table-wrap"><table class="data"><thead><tr><th>ID</th><th>Type</th><th>Steps</th><th>Expected result</th></tr></thead><tbody><tr><td>TC01</td><td>Positive</td><td>Order one laptop</td><td>Approval then task</td></tr><tr><td>TC02</td><td>Positive</td><td>Order two monitors</td><td>Task without approval</td></tr><tr><td>TC03</td><td>Negative</td><td>Enter quantity 9</td><td>Field error and value cleared</td></tr><tr><td>TC04</td><td>Negative</td><td>Submit without mandatory reason</td><td>Submit blocked</td></tr></tbody></table></div><p>Record actual results yourself. These expected results have not been verified in a ServiceNow instance by this hub.</p></section>
+        <section class="block" id="resume"><h2>12. Resume description</h2><p>Academic project in a ServiceNow PDI. After you build and test the work, describe what you configured and how you verified it. Do not copy a finished claim before the work is done.</p><pre># Resume bullets: Hardware Request Service Catalog
+
+&gt; Examples only. Use one only after you have built and tested that work yourself.
+
+- Developed a hardware catalog item with dynamic variables, validation and approval-based fulfilment.
+</pre></section>
+        <section class="block" id="download"><h2>13. Download Project Package</h2><p>This button downloads only <code>Student-06-Project-06.zip</code>.</p><a class="btn btn-primary" href="../downloads/Student-06-Project-06.zip" download>Download Project Package</a></section>
+        <div class="notice"><strong>Status</strong><div>Scripts are syntax-checked learning examples. They have not been executed in a ServiceNow instance as part of this website build. Students must configure, test and document their own PDI work.</div></div>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>ServiceNow Industry Project Hub · One project per student</span>
+      <span><a href="../guides/faculty.html">Faculty guide</a> · Learning materials, not a hosted ServiceNow instance</span>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

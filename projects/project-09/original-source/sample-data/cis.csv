@@ -1,0 +1,4 @@
+name,class,serial_number
+demo-db-01,cmdb_ci_linux_server,DEMO-SN-010
+demo-app-01,cmdb_ci_linux_server,DEMO-SN-001
+Demo Payroll App,cmdb_ci_appl,

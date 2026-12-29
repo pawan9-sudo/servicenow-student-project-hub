@@ -1,0 +1,12 @@
+flowchart TD
+  S0["External system sends POST"]
+  S1["Authenticate and check role"]
+  S2["Validate"]
+  S3["Already exists?"]
+  S4["Create or return incident"]
+  S5["Respond"]
+  S0 --> S1
+  S1 --> S2
+  S2 --> S3
+  S3 --> S4
+  S4 --> S5

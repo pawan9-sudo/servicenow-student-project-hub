@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faculty dashboard | ServiceNow Industry Project Hub</title>
+  <meta name="description" content="ServiceNow Industry Project Hub for 15 assigned student projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="mark">SN</span>
+        <span>ServiceNow Industry Project Hub<small>15 STUDENTS · 15 PROJECTS</small></span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" data-nav>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#assignments">Assignments</a>
+        <a href="../faculty/index.html" aria-current="page">Faculty</a>
+        <a href="../guides/student-github.html">GitHub guide</a>
+      </nav>
+    </div>
+  </header>
+  
+  <main id="main" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Faculty assignment dashboard</h2>
+          <p>Names stay in this browser only. Nothing is sent to a server. Export the list when you are ready.</p>
+        </div>
+      </div>
+      <div class="faculty-tools">
+        <button class="btn btn-primary" id="export-csv" type="button">Export assignment CSV</button>
+        <button class="btn btn-line" id="clear-names" type="button">Clear names on this browser</button>
+        <a class="btn btn-navy" href="../guides/faculty.html">Faculty management guide</a>
+      </div>
+      <p class="hint">Student 01 receives Project 01. Student 15 receives Project 15. Do not give every student all 15 packages.</p>
+      <div class="table-wrap">
+        <table class="faculty-table">
+          <thead><tr><th>Student</th><th>Student name</th><th>Project</th><th>Title</th><th>Package</th><th>Repository</th></tr></thead>
+          <tbody>
+            <tr data-student-row="Student 01" data-project="Project 01" data-title="Enterprise ITSM Incident Management" data-package="Student-01-Project-01.zip" data-repo="servicenow-project-01-incident-management">
+              <td>Student 01</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 01 name"></td>
+              <td>Project 01</td>
+              <td>Enterprise ITSM Incident Management</td>
+              <td><a href="../downloads/Student-01-Project-01.zip" download>Student-01-Project-01.zip</a></td>
+              <td><code>servicenow-project-01-incident-management</code></td>
+            </tr><tr data-student-row="Student 02" data-project="Project 02" data-title="Automated Incident Assignment" data-package="Student-02-Project-02.zip" data-repo="servicenow-project-02-automated-incident-assignment">
+              <td>Student 02</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 02 name"></td>
+              <td>Project 02</td>
+              <td>Automated Incident Assignment</td>
+              <td><a href="../downloads/Student-02-Project-02.zip" download>Student-02-Project-02.zip</a></td>
+              <td><code>servicenow-project-02-automated-incident-assignment</code></td>
+            </tr><tr data-student-row="Student 03" data-project="Project 03" data-title="SLA Monitoring and Escalation" data-package="Student-03-Project-03.zip" data-repo="servicenow-project-03-sla-monitoring">
+              <td>Student 03</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 03 name"></td>
+              <td>Project 03</td>
+              <td>SLA Monitoring and Escalation</td>
+              <td><a href="../downloads/Student-03-Project-03.zip" download>Student-03-Project-03.zip</a></td>
+              <td><code>servicenow-project-03-sla-monitoring</code></td>
+            </tr><tr data-student-row="Student 04" data-project="Project 04" data-title="Employee Onboarding and Offboarding" data-package="Student-04-Project-04.zip" data-repo="servicenow-project-04-employee-onboarding">
+              <td>Student 04</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 04 name"></td>
+              <td>Project 04</td>
+              <td>Employee Onboarding and Offboarding</td>
+              <td><a href="../downloads/Student-04-Project-04.zip" download>Student-04-Project-04.zip</a></td>
+              <td><code>servicenow-project-04-employee-onboarding</code></td>
+            </tr><tr data-student-row="Student 05" data-project="Project 05" data-title="Access Request Approval Automation" data-package="Student-05-Project-05.zip" data-repo="servicenow-project-05-access-request-approval">
+              <td>Student 05</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 05 name"></td>
+              <td>Project 05</td>
+              <td>Access Request Approval Automation</td>
+              <td><a href="../downloads/Student-05-Project-05.zip" download>Student-05-Project-05.zip</a></td>
+              <td><code>servicenow-project-05-access-request-approval</code></td>
+            </tr><tr data-student-row="Student 06" data-project="Project 06" data-title="Hardware Request Service Catalog" data-package="Student-06-Project-06.zip" data-repo="servicenow-project-06-hardware-service-catalog">
+              <td>Student 06</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 06 name"></td>
+              <td>Project 06</td>
+              <td>Hardware Request Service Catalog</td>
+              <td><a href="../downloads/Student-06-Project-06.zip" download>Student-06-Project-06.zip</a></td>
+              <td><code>servicenow-project-06-hardware-service-catalog</code></td>
+            </tr><tr data-student-row="Student 07" data-project="Project 07" data-title="Change Risk Assessment Engine" data-package="Student-07-Project-07.zip" data-repo="servicenow-project-07-change-risk-assessment">
+              <td>Student 07</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 07 name"></td>
+              <td>Project 07</td>
+              <td>Change Risk Assessment Engine</td>
+              <td><a href="../downloads/Student-07-Project-07.zip" download>Student-07-Project-07.zip</a></td>
+              <td><code>servicenow-project-07-change-risk-assessment</code></td>
+            </tr><tr data-student-row="Student 08" data-project="Project 08" data-title="Duplicate Incident Detection" data-package="Student-08-Project-08.zip" data-repo="servicenow-project-08-duplicate-incident-detection">
+              <td>Student 08</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 08 name"></td>
+              <td>Project 08</td>
+              <td>Duplicate Incident Detection</td>
+              <td><a href="../downloads/Student-08-Project-08.zip" download>Student-08-Project-08.zip</a></td>
+              <td><code>servicenow-project-08-duplicate-incident-detection</code></td>
+            </tr><tr data-student-row="Student 09" data-project="Project 09" data-title="CMDB and CI Relationship Management" data-package="Student-09-Project-09.zip" data-repo="servicenow-project-09-cmdb-management">
+              <td>Student 09</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 09 name"></td>
+              <td>Project 09</td>
+              <td>CMDB and CI Relationship Management</td>
+              <td><a href="../downloads/Student-09-Project-09.zip" download>Student-09-Project-09.zip</a></td>
+              <td><code>servicenow-project-09-cmdb-management</code></td>
+            </tr><tr data-student-row="Student 10" data-project="Project 10" data-title="Hardware and Software Asset Management" data-package="Student-10-Project-10.zip" data-repo="servicenow-project-10-it-asset-management">
+              <td>Student 10</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 10 name"></td>
+              <td>Project 10</td>
+              <td>Hardware and Software Asset Management</td>
+              <td><a href="../downloads/Student-10-Project-10.zip" download>Student-10-Project-10.zip</a></td>
+              <td><code>servicenow-project-10-it-asset-management</code></td>
+            </tr><tr data-student-row="Student 11" data-project="Project 11" data-title="REST API Integration Framework" data-package="Student-11-Project-11.zip" data-repo="servicenow-project-11-rest-api-integration">
+              <td>Student 11</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 11 name"></td>
+              <td>Project 11</td>
+              <td>REST API Integration Framework</td>
+              <td><a href="../downloads/Student-11-Project-11.zip" download>Student-11-Project-11.zip</a></td>
+              <td><code>servicenow-project-11-rest-api-integration</code></td>
+            </tr><tr data-student-row="Student 12" data-project="Project 12" data-title="Data Import and Transformation Engine" data-package="Student-12-Project-12.zip" data-repo="servicenow-project-12-data-import-engine">
+              <td>Student 12</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 12 name"></td>
+              <td>Project 12</td>
+              <td>Data Import and Transformation Engine</td>
+              <td><a href="../downloads/Student-12-Project-12.zip" download>Student-12-Project-12.zip</a></td>
+              <td><code>servicenow-project-12-data-import-engine</code></td>
+            </tr><tr data-student-row="Student 13" data-project="Project 13" data-title="Role-Based Access Control and ACL Security" data-package="Student-13-Project-13.zip" data-repo="servicenow-project-13-acl-security-framework">
+              <td>Student 13</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 13 name"></td>
+              <td>Project 13</td>
+              <td>Role-Based Access Control and ACL Security</td>
+              <td><a href="../downloads/Student-13-Project-13.zip" download>Student-13-Project-13.zip</a></td>
+              <td><code>servicenow-project-13-acl-security-framework</code></td>
+            </tr><tr data-student-row="Student 14" data-project="Project 14" data-title="Vulnerability Remediation Management" data-package="Student-14-Project-14.zip" data-repo="servicenow-project-14-vulnerability-remediation">
+              <td>Student 14</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 14 name"></td>
+              <td>Project 14</td>
+              <td>Vulnerability Remediation Management</td>
+              <td><a href="../downloads/Student-14-Project-14.zip" download>Student-14-Project-14.zip</a></td>
+              <td><code>servicenow-project-14-vulnerability-remediation</code></td>
+            </tr><tr data-student-row="Student 15" data-project="Project 15" data-title="AI-Powered Incident Resolution Assistant" data-package="Student-15-Project-15.zip" data-repo="servicenow-project-15-incident-resolution-assistant">
+              <td>Student 15</td>
+              <td><input data-name type="text" maxlength="80" placeholder="Student name" aria-label="Student 15 name"></td>
+              <td>Project 15</td>
+              <td>AI-Powered Incident Resolution Assistant</td>
+              <td><a href="../downloads/Student-15-Project-15.zip" download>Student-15-Project-15.zip</a></td>
+              <td><code>servicenow-project-15-incident-resolution-assistant</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <script src="../assets/faculty.js"></script>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>ServiceNow Industry Project Hub · One project per student</span>
+      <span><a href="../guides/faculty.html">Faculty guide</a> · Learning materials, not a hosted ServiceNow instance</span>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

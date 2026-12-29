@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 04: Employee Onboarding and Offboarding | ServiceNow Industry Project Hub</title>
+  <meta name="description" content="ServiceNow Industry Project Hub for 15 assigned student projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="mark">SN</span>
+        <span>ServiceNow Industry Project Hub<small>15 STUDENTS · 15 PROJECTS</small></span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" data-nav>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#assignments">Assignments</a>
+        <a href="../faculty/index.html">Faculty</a>
+        <a href="../guides/student-github.html">GitHub guide</a>
+      </nav>
+    </div>
+  </header>
+  
+  <main id="main">
+    <section class="detail-hero">
+      <div class="wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / Project 04</div>
+        <div class="eyebrow"><i></i> STUDENT 04 · PROJECT 04 · PLATFORM</div>
+        <h1>Employee Onboarding and Offboarding</h1>
+        <p>HR, IT and Facilities need coordinated tasks when an employee joins or leaves.</p>
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="../downloads/Student-04-Project-04.zip" download>Download Project Package</a>
+          <a class="btn btn-ghost" href="../guides/student-github.html">GitHub publishing guide</a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap layout">
+      <aside class="toc" aria-label="Project sections">
+        <a href="#title">1. Project title</a>
+        <a href="#scenario">2. Business scenario</a>
+        <a href="#overview">3. Project overview</a>
+        <a href="#problem">4. Business problem</a>
+        <a href="#architecture">5. Technical architecture</a>
+        <a href="#modules">6. Modules involved</a>
+        <a href="#requirements">7. Functional requirements</a>
+        <a href="#tech">8. Technologies used</a>
+        <a href="#roadmap">9. Implementation roadmap</a>
+        <a href="#deliverables">10. Deliverables</a>
+        <a href="#testing">11. Testing requirements</a>
+        <a href="#resume">12. Resume description</a>
+        <a href="#download">13. Download</a>
+      </aside>
+      <div>
+        <section class="block" id="title"><h2>1. Project title</h2><p>Project 04: Employee Onboarding and Offboarding</p><p>Assigned to Student 04 only.</p></section>
+        <section class="block" id="scenario"><h2>2. Business scenario</h2><p>HR, IT and Facilities need coordinated tasks when an employee joins or leaves.</p></section>
+        <section class="block" id="overview"><h2>3. Project overview</h2><p>Custom lifecycle request table; a script creates tasks from templates for Join or Leave.</p><p>A (Flow Designer, sc_task) + B (custom tables). C: HR Service Delivery is a licensed product and is not used.</p><div class="chips"><span class="pill">Intermediate</span><span class="pill navy">Platform</span></div></section>
+        <section class="block" id="problem"><h2>4. Business problem</h2><p>HR, IT and Facilities need coordinated tasks when an employee joins or leaves.</p></section>
+        <section class="block" id="architecture"><h2>5. Technical architecture</h2><h3>Data Flow</h3><div class="diagram"><pre class="mermaid">flowchart LR
+  I[&quot;Input&quot;] --&gt; V[&quot;Validate&quot;]
+  V --&gt;|valid| P[&quot;Process&quot;]
+  V --&gt;|invalid| E[&quot;Error message&quot;]
+  P --&gt; T[(&quot;u_lifecycle_request&quot;)]
+  T --&gt; R[&quot;Lists, reports, notifications&quot;]
+</pre></div><h3>System</h3><div class="diagram"><pre class="mermaid">flowchart LR
+  U[&quot;User or agent&quot;] --&gt; UI[&quot;Form, portal or catalog&quot;]
+  UI --&gt; L[&quot;Server logic and flows&quot;]
+  L --&gt; DB[(&quot;ServiceNow tables&quot;)]
+  L --&gt; N[&quot;Notifications and logs&quot;]
+  SEC[&quot;Roles and ACLs&quot;] -.-&gt; DB
+</pre></div><h3>Tables</h3><div class="diagram"><pre class="mermaid">erDiagram
+  sys_user ||--o{ u_lifecycle_request : &quot;subject&quot;
+  u_lifecycle_request ||--o{ u_lifecycle_task : &quot;parent of&quot;
+  u_lifecycle_template ||--o{ u_lifecycle_task : &quot;generates&quot;
+</pre></div><h3>Workflow</h3><div class="diagram"><pre class="mermaid">flowchart TD
+  S0[&quot;HR submits request&quot;]
+  S1[&quot;Templates read by type&quot;]
+  S2[&quot;Tasks created&quot;]
+  S3[&quot;Teams complete tasks&quot;]
+  S4[&quot;All closed?&quot;]
+  S5[&quot;Request closed&quot;]
+  S0 --&gt; S1
+  S1 --&gt; S2
+  S2 --&gt; S3
+  S3 --&gt; S4
+  S4 --&gt; S5
+</pre></div><div class='table-wrap'><table class='data'><thead><tr><th>Table</th><th>Type</th><th>Fields</th></tr></thead><tbody><tr><td>`u_lifecycle_request`</td><td>Custom, extends task</td><td>u_employee (Reference sys_user), u_type (Choice: join, leave), u_effective_date (Date), u_manager (Reference sys_user)</td></tr><tr><td>`u_lifecycle_template`</td><td>Custom</td><td>u_type (Choice), u_title (String), u_group (Reference sys_user_group), u_active (True/False)</td></tr><tr><td>`u_lifecycle_task`</td><td>Custom, extends task</td><td>parent (Reference task)</td></tr></tbody></table></div></section>
+        <section class="block" id="modules"><h2>6. Modules involved</h2><ul><li>Custom applications</li><li>Task</li><li>Roles</li></ul></section>
+        <section class="block" id="requirements"><h2>7. Functional requirements</h2><ul><li>HR raises a request with employee, type, date and manager</li><li>Tasks are generated per type</li><li>Request closes only when all tasks are closed</li><li>Offboarding never deletes user records</li></ul><h3>Limitations</h3><ul><li>Does not create real accounts in a directory</li><li>No scheduling by effective date in the MVP</li></ul></section>
+        <section class="block" id="tech"><h2>8. Technologies used</h2><ul><li>Custom tables</li><li>Task extension</li><li>Script Includes</li><li>Business Rules</li><li>Roles</li><li>ServiceNow PDI</li><li>JavaScript</li><li>GitHub</li></ul></section>
+        <section class="block" id="roadmap"><h2>9. Implementation roadmap</h2><ol><li>Create the three tables (the two that extend Task inherit number, state, assignment_group)</li><li>Load templates from sample data</li><li>Create the Script Include and two Business Rules</li><li>Restrict the request module to an HR role you create: `u_hr_lifecycle`</li></ol><p>The downloadable package contains the copy-paste scripts and the full configuration guide.</p></section>
+        <section class="block" id="deliverables"><h2>10. Deliverables</h2><ul><li>Configured project in your own PDI</li><li>Completed test cases with your actual results</li><li>Your own screenshots</li><li>GitHub repository servicenow-project-04-employee-onboarding</li><li>Resume and LinkedIn text based on tested work</li></ul></section>
+        <section class="block" id="testing"><h2>11. Testing requirements</h2><div class="table-wrap"><table class="data"><thead><tr><th>ID</th><th>Type</th><th>Steps</th><th>Expected result</th></tr></thead><tbody><tr><td>TC01</td><td>Positive</td><td>Submit a join request</td><td>One task per join template</td></tr><tr><td>TC02</td><td>Positive</td><td>Close all tasks, then request</td><td>Request closes</td></tr><tr><td>TC03</td><td>Negative</td><td>Close request with open task</td><td>Blocked</td></tr><tr><td>TC04</td><td>Negative</td><td>User without HR role opens the table</td><td>No records visible</td></tr></tbody></table></div><p>Record actual results yourself. These expected results have not been verified in a ServiceNow instance by this hub.</p></section>
+        <section class="block" id="resume"><h2>12. Resume description</h2><p>Academic project in a ServiceNow PDI. After you build and test the work, describe what you configured and how you verified it. Do not copy a finished claim before the work is done.</p><pre># Resume bullets: Employee Onboarding and Offboarding
+
+&gt; Examples only. Use one only after you have built and tested that work yourself.
+
+- Designed an employee join and leave workflow with task-extended custom tables, template-driven task generation and role-based security.
+</pre></section>
+        <section class="block" id="download"><h2>13. Download Project Package</h2><p>This button downloads only <code>Student-04-Project-04.zip</code>.</p><a class="btn btn-primary" href="../downloads/Student-04-Project-04.zip" download>Download Project Package</a></section>
+        <div class="notice"><strong>Status</strong><div>Scripts are syntax-checked learning examples. They have not been executed in a ServiceNow instance as part of this website build. Students must configure, test and document their own PDI work.</div></div>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>ServiceNow Industry Project Hub · One project per student</span>
+      <span><a href="../guides/faculty.html">Faculty guide</a> · Learning materials, not a hosted ServiceNow instance</span>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

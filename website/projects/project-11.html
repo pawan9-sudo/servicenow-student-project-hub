@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 11: REST API Integration Framework | ServiceNow Industry Project Hub</title>
+  <meta name="description" content="ServiceNow Industry Project Hub for 15 assigned student projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="mark">SN</span>
+        <span>ServiceNow Industry Project Hub<small>15 STUDENTS · 15 PROJECTS</small></span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" data-nav>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#assignments">Assignments</a>
+        <a href="../faculty/index.html">Faculty</a>
+        <a href="../guides/student-github.html">GitHub guide</a>
+      </nav>
+    </div>
+  </header>
+  
+  <main id="main">
+    <section class="detail-hero">
+      <div class="wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / Project 11</div>
+        <div class="eyebrow"><i></i> STUDENT 11 · PROJECT 11 · INTEGRATION</div>
+        <h1>REST API Integration Framework</h1>
+        <p>An external monitoring tool creates incidents, and ServiceNow sends updates back.</p>
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="../downloads/Student-11-Project-11.zip" download>Download Project Package</a>
+          <a class="btn btn-ghost" href="../guides/student-github.html">GitHub publishing guide</a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap layout">
+      <aside class="toc" aria-label="Project sections">
+        <a href="#title">1. Project title</a>
+        <a href="#scenario">2. Business scenario</a>
+        <a href="#overview">3. Project overview</a>
+        <a href="#problem">4. Business problem</a>
+        <a href="#architecture">5. Technical architecture</a>
+        <a href="#modules">6. Modules involved</a>
+        <a href="#requirements">7. Functional requirements</a>
+        <a href="#tech">8. Technologies used</a>
+        <a href="#roadmap">9. Implementation roadmap</a>
+        <a href="#deliverables">10. Deliverables</a>
+        <a href="#testing">11. Testing requirements</a>
+        <a href="#resume">12. Resume description</a>
+        <a href="#download">13. Download</a>
+      </aside>
+      <div>
+        <section class="block" id="title"><h2>1. Project title</h2><p>Project 11: REST API Integration Framework</p><p>Assigned to Student 11 only.</p></section>
+        <section class="block" id="scenario"><h2>2. Business scenario</h2><p>An external monitoring tool creates incidents, and ServiceNow sends updates back.</p></section>
+        <section class="block" id="overview"><h2>3. Project overview</h2><p>Scripted REST API (inbound) with idempotency, and an outbound REST Message with logging.</p><p>A (Table API, REST Message, OAuth) + B (Scripted REST). C: Integration Hub spokes may need a subscription. D: needs an external endpoint.</p><div class="chips"><span class="pill">Advanced</span><span class="pill navy">Integration</span></div></section>
+        <section class="block" id="problem"><h2>4. Business problem</h2><p>An external monitoring tool creates incidents, and ServiceNow sends updates back.</p></section>
+        <section class="block" id="architecture"><h2>5. Technical architecture</h2><h3>Data Flow</h3><div class="diagram"><pre class="mermaid">flowchart LR
+  I[&quot;Input&quot;] --&gt; V[&quot;Validate&quot;]
+  V --&gt;|valid| P[&quot;Process&quot;]
+  V --&gt;|invalid| E[&quot;Error message&quot;]
+  P --&gt; T[(&quot;incident&quot;)]
+  T --&gt; R[&quot;Lists, reports, notifications&quot;]
+</pre></div><h3>Integration</h3><div class="diagram"><pre class="mermaid">sequenceDiagram
+  participant E as External system
+  participant S as ServiceNow
+  E-&gt;&gt;S: POST /incidents with OAuth token
+  S-&gt;&gt;S: Validate and check external id
+  S--&gt;&gt;E: 201 or 200 with number
+  S-&gt;&gt;E: Outbound update
+  E--&gt;&gt;S: Status code
+</pre></div><h3>System</h3><div class="diagram"><pre class="mermaid">flowchart LR
+  U[&quot;External system&quot;] --&gt; UI[&quot;Scripted REST API&quot;]
+  UI --&gt; L[&quot;Server logic and flows&quot;]
+  L --&gt; DB[(&quot;ServiceNow tables&quot;)]
+  L --&gt; N[&quot;Notifications and logs&quot;]
+  SEC[&quot;Roles and ACLs&quot;] -.-&gt; DB
+</pre></div><h3>Tables</h3><div class="diagram"><pre class="mermaid">erDiagram
+  incident ||--o{ u_integration_log : &quot;traced by&quot;
+</pre></div><h3>Workflow</h3><div class="diagram"><pre class="mermaid">flowchart TD
+  S0[&quot;External system sends POST&quot;]
+  S1[&quot;Authenticate and check role&quot;]
+  S2[&quot;Validate&quot;]
+  S3[&quot;Already exists?&quot;]
+  S4[&quot;Create or return incident&quot;]
+  S5[&quot;Respond&quot;]
+  S0 --&gt; S1
+  S1 --&gt; S2
+  S2 --&gt; S3
+  S3 --&gt; S4
+  S4 --&gt; S5
+</pre></div><div class='table-wrap'><table class='data'><thead><tr><th>Table</th><th>Type</th><th>Fields</th></tr></thead><tbody><tr><td>`incident`</td><td>Native</td><td>correlation_id, correlation_display, short_description</td></tr><tr><td>`u_integration_log`</td><td>Custom</td><td>u_source (String), u_status (Integer), u_message (String 1000)</td></tr></tbody></table></div></section>
+        <section class="block" id="modules"><h2>6. Modules involved</h2><ul><li>Scripted REST APIs</li><li>Outbound REST</li><li>Incident</li></ul></section>
+        <section class="block" id="requirements"><h2>7. Functional requirements</h2><ul><li>POST creates one incident per external id</li><li>Validate input and return correct status codes</li><li>Require authentication and an integration role</li><li>Log outbound failures without exposing secrets</li></ul><h3>Limitations</h3><ul><li>Two simultaneous identical requests could still create duplicates</li><li>No retry queue in the MVP</li></ul></section>
+        <section class="block" id="tech"><h2>8. Technologies used</h2><ul><li>Scripted REST</li><li>REST Message</li><li>OAuth concepts</li><li>Idempotency</li><li>ServiceNow PDI</li><li>JavaScript</li><li>GitHub</li></ul></section>
+        <section class="block" id="roadmap"><h2>9. Implementation roadmap</h2><ol><li>System Web Services &gt; Scripted REST APIs: create API `student_integration`, resource POST `/incidents` with the script; keep Requires authentication checked</li><li>Create a REST API ACL requiring role `u_integration` and apply it to the resource</li><li>Create table u_integration_log</li><li>System Web Services &gt; Outbound &gt; REST Message `Partner API`, HTTP method `post_update` with variable ${body}</li><li>For OAuth: System OAuth &gt; Application Registry; then set the REST Message authentication to OAuth 2.0 with that profile</li></ol><p>The downloadable package contains the copy-paste scripts and the full configuration guide.</p></section>
+        <section class="block" id="deliverables"><h2>10. Deliverables</h2><ul><li>Configured project in your own PDI</li><li>Completed test cases with your actual results</li><li>Your own screenshots</li><li>GitHub repository servicenow-project-11-rest-api-integration</li><li>Resume and LinkedIn text based on tested work</li></ul></section>
+        <section class="block" id="testing"><h2>11. Testing requirements</h2><div class="table-wrap"><table class="data"><thead><tr><th>ID</th><th>Type</th><th>Steps</th><th>Expected result</th></tr></thead><tbody><tr><td>TC01</td><td>Positive</td><td>POST new external id</td><td>201 and incident number</td></tr><tr><td>TC02</td><td>Positive</td><td>POST same id again</td><td>200, created false, no duplicate</td></tr><tr><td>TC03</td><td>Negative</td><td>Omit short_description</td><td>400</td></tr><tr><td>TC04</td><td>Negative</td><td>No credentials</td><td>401</td></tr><tr><td>TC05</td><td>Negative</td><td>Outbound endpoint returns 500</td><td>Log row, returns false</td></tr></tbody></table></div><p>Record actual results yourself. These expected results have not been verified in a ServiceNow instance by this hub.</p></section>
+        <section class="block" id="resume"><h2>12. Resume description</h2><p>Academic project in a ServiceNow PDI. After you build and test the work, describe what you configured and how you verified it. Do not copy a finished claim before the work is done.</p><pre># Resume bullets: REST API Integration Framework
+
+&gt; Examples only. Use one only after you have built and tested that work yourself.
+
+- Built an authenticated, idempotent Scripted REST API and an outbound RESTMessageV2 client with error logging.
+</pre></section>
+        <section class="block" id="download"><h2>13. Download Project Package</h2><p>This button downloads only <code>Student-11-Project-11.zip</code>.</p><a class="btn btn-primary" href="../downloads/Student-11-Project-11.zip" download>Download Project Package</a></section>
+        <div class="notice"><strong>Status</strong><div>Scripts are syntax-checked learning examples. They have not been executed in a ServiceNow instance as part of this website build. Students must configure, test and document their own PDI work.</div></div>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>ServiceNow Industry Project Hub · One project per student</span>
+      <span><a href="../guides/faculty.html">Faculty guide</a> · Learning materials, not a hosted ServiceNow instance</span>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+type,u_critical,test_plan,backout_plan,expected_score
+standard,false,yes,yes,0
+normal,true,yes,yes,40
+emergency,true,no,no,90

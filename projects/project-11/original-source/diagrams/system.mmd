@@ -1,0 +1,6 @@
+flowchart LR
+  U["External system"] --> UI["Scripted REST API"]
+  UI --> L["Server logic and flows"]
+  L --> DB[("ServiceNow tables")]
+  L --> N["Notifications and logs"]
+  SEC["Roles and ACLs"] -.-> DB

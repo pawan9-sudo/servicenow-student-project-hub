@@ -1,0 +1,4 @@
+erDiagram
+  sc_cat_item ||--o{ sc_req_item : "ordered as"
+  sc_request ||--o{ sc_req_item : "contains"
+  sc_req_item ||--o{ sc_task : "fulfilled by"

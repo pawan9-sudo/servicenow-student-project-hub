@@ -1,0 +1,4 @@
+user,role,own_case,others_case,confidential_field
+alice,u_case_user,read/write,none,hidden
+bob,u_case_manager,read/write,read/write,visible
+carol,none,none,none,hidden

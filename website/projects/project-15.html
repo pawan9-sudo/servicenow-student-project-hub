@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project 15: AI-Powered Incident Resolution Assistant | ServiceNow Industry Project Hub</title>
+  <meta name="description" content="ServiceNow Industry Project Hub for 15 assigned student projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="mark">SN</span>
+        <span>ServiceNow Industry Project Hub<small>15 STUDENTS · 15 PROJECTS</small></span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" data-nav>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#assignments">Assignments</a>
+        <a href="../faculty/index.html">Faculty</a>
+        <a href="../guides/student-github.html">GitHub guide</a>
+      </nav>
+    </div>
+  </header>
+  
+  <main id="main">
+    <section class="detail-hero">
+      <div class="wrap">
+        <div class="crumb"><a href="../index.html">Home</a> / <a href="../index.html#projects">Projects</a> / Project 15</div>
+        <div class="eyebrow"><i></i> STUDENT 15 · PROJECT 15 · INTEGRATION</div>
+        <h1>AI-Powered Incident Resolution Assistant</h1>
+        <p>Agents lose time searching for how similar problems were solved.</p>
+        <div class="detail-actions">
+          <a class="btn btn-primary" href="../downloads/Student-15-Project-15.zip" download>Download Project Package</a>
+          <a class="btn btn-ghost" href="../guides/student-github.html">GitHub publishing guide</a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap layout">
+      <aside class="toc" aria-label="Project sections">
+        <a href="#title">1. Project title</a>
+        <a href="#scenario">2. Business scenario</a>
+        <a href="#overview">3. Project overview</a>
+        <a href="#problem">4. Business problem</a>
+        <a href="#architecture">5. Technical architecture</a>
+        <a href="#modules">6. Modules involved</a>
+        <a href="#requirements">7. Functional requirements</a>
+        <a href="#tech">8. Technologies used</a>
+        <a href="#roadmap">9. Implementation roadmap</a>
+        <a href="#deliverables">10. Deliverables</a>
+        <a href="#testing">11. Testing requirements</a>
+        <a href="#resume">12. Resume description</a>
+        <a href="#download">13. Download</a>
+      </aside>
+      <div>
+        <section class="block" id="title"><h2>1. Project title</h2><p>Project 15: AI-Powered Incident Resolution Assistant</p><p>Assigned to Student 15 only.</p></section>
+        <section class="block" id="scenario"><h2>2. Business scenario</h2><p>Agents lose time searching for how similar problems were solved.</p></section>
+        <section class="block" id="overview"><h2>3. Project overview</h2><p>Retrieval only: show similar resolved incidents and published knowledge articles. No external AI needed. The MVP is rule-based search, not AI; describe it that way.</p><p>B (retrieval). C: Now Assist is licensed. D: advanced stage calls an external LLM API.</p><div class="chips"><span class="pill">Advanced</span><span class="pill navy">Integration</span></div></section>
+        <section class="block" id="problem"><h2>4. Business problem</h2><p>Agents lose time searching for how similar problems were solved.</p></section>
+        <section class="block" id="architecture"><h2>5. Technical architecture</h2><h3>Data Flow</h3><div class="diagram"><pre class="mermaid">flowchart LR
+  I[&quot;Input&quot;] --&gt; V[&quot;Validate&quot;]
+  V --&gt;|valid| P[&quot;Process&quot;]
+  V --&gt;|invalid| E[&quot;Error message&quot;]
+  P --&gt; T[(&quot;incident&quot;)]
+  T --&gt; R[&quot;Lists, reports, notifications&quot;]
+</pre></div><h3>Integration</h3><div class="diagram"><pre class="mermaid">sequenceDiagram
+  participant A as Agent
+  participant S as ServiceNow
+  participant L as LLM API (advanced)
+  A-&gt;&gt;S: Suggest resolution
+  S-&gt;&gt;S: Retrieve and mask
+  S-&gt;&gt;L: Masked prompt
+  L--&gt;&gt;S: Draft
+  S--&gt;&gt;A: Draft for review
+</pre></div><h3>System</h3><div class="diagram"><pre class="mermaid">flowchart LR
+  U[&quot;User or agent&quot;] --&gt; UI[&quot;Form, portal or catalog&quot;]
+  UI --&gt; L[&quot;Server logic and flows&quot;]
+  L --&gt; DB[(&quot;ServiceNow tables&quot;)]
+  L --&gt; N[&quot;Notifications and logs&quot;]
+  SEC[&quot;Roles and ACLs&quot;] -.-&gt; DB
+</pre></div><h3>Tables</h3><div class="diagram"><pre class="mermaid">erDiagram
+  incident ||--o{ kb_knowledge : &quot;may be helped by&quot;
+</pre></div><h3>Workflow</h3><div class="diagram"><pre class="mermaid">flowchart TD
+  S0[&quot;Agent clicks Suggest&quot;]
+  S1[&quot;Fetch similar resolved incidents&quot;]
+  S2[&quot;Fetch articles&quot;]
+  S3[&quot;Optional LLM draft&quot;]
+  S4[&quot;Agent reviews&quot;]
+  S5[&quot;Agent applies&quot;]
+  S0 --&gt; S1
+  S1 --&gt; S2
+  S2 --&gt; S3
+  S3 --&gt; S4
+  S4 --&gt; S5
+</pre></div><div class='table-wrap'><table class='data'><thead><tr><th>Table</th><th>Type</th><th>Fields</th></tr></thead><tbody><tr><td>`incident`</td><td>Native</td><td>short_description, close_notes, state</td></tr><tr><td>`kb_knowledge`</td><td>Native</td><td>short_description, text, workflow_state</td></tr></tbody></table></div></section>
+        <section class="block" id="modules"><h2>6. Modules involved</h2><ul><li>Incident Management</li><li>Knowledge Management</li></ul></section>
+        <section class="block" id="requirements"><h2>7. Functional requirements</h2><ul><li>Suggest up to 3 similar resolved incidents and 3 articles</li><li>Respect the user&#x27;s read access</li><li>Advanced: draft suggestion with personal data masked</li><li>A human must review before anything is saved</li></ul><h3>Limitations</h3><ul><li>Word matching, not semantic understanding</li><li>Masking is basic and misses names</li><li>AI output can be wrong</li></ul></section>
+        <section class="block" id="tech"><h2>8. Technologies used</h2><ul><li>Retrieval</li><li>GlideRecordSecure</li><li>UI Actions</li><li>Script Includes</li><li>ServiceNow PDI</li><li>JavaScript</li><li>GitHub</li></ul></section>
+        <section class="block" id="roadmap"><h2>9. Implementation roadmap</h2><ol><li>Complete project 8 first (reuses DuplicateMatcher)</li><li>Create the Script Includes</li><li>Add a form UI Action named `Suggest resolution` (server side) using the script</li><li>Advanced only: create REST Message `LLM Service` with method `suggest` and variable ${body}; keep the API key in the record&#x27;s credential settings</li></ol><p>The downloadable package contains the copy-paste scripts and the full configuration guide.</p></section>
+        <section class="block" id="deliverables"><h2>10. Deliverables</h2><ul><li>Configured project in your own PDI</li><li>Completed test cases with your actual results</li><li>Your own screenshots</li><li>GitHub repository servicenow-project-15-incident-resolution-assistant</li><li>Resume and LinkedIn text based on tested work</li></ul></section>
+        <section class="block" id="testing"><h2>11. Testing requirements</h2><div class="table-wrap"><table class="data"><thead><tr><th>ID</th><th>Type</th><th>Steps</th><th>Expected result</th></tr></thead><tbody><tr><td>TC01</td><td>Positive</td><td>Incident similar to a resolved one</td><td>Suggestion shown</td></tr><tr><td>TC02</td><td>Positive</td><td>mask() on text with email</td><td>Email replaced</td></tr><tr><td>TC03</td><td>Negative</td><td>No similar data</td><td>Clear no-result message</td></tr><tr><td>TC04</td><td>Negative</td><td>LLM service down</td><td>Error message, form still works</td></tr><tr><td>TC05</td><td>Negative</td><td>User without itil</td><td>Button hidden</td></tr></tbody></table></div><p>Record actual results yourself. These expected results have not been verified in a ServiceNow instance by this hub.</p></section>
+        <section class="block" id="resume"><h2>12. Resume description</h2><p>Academic project in a ServiceNow PDI. After you build and test the work, describe what you configured and how you verified it. Do not copy a finished claim before the work is done.</p><pre># Resume bullets: AI-Powered Incident Resolution Assistant
+
+&gt; Examples only. Use one only after you have built and tested that work yourself.
+
+- Built an incident resolution suggestion feature using access-controlled retrieval of resolved incidents and knowledge articles.
+</pre></section>
+        <section class="block" id="download"><h2>13. Download Project Package</h2><p>This button downloads only <code>Student-15-Project-15.zip</code>.</p><a class="btn btn-primary" href="../downloads/Student-15-Project-15.zip" download>Download Project Package</a></section>
+        <div class="notice"><strong>Status</strong><div>Scripts are syntax-checked learning examples. They have not been executed in a ServiceNow instance as part of this website build. Students must configure, test and document their own PDI work.</div></div>
+      </div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>ServiceNow Industry Project Hub · One project per student</span>
+      <span><a href="../guides/faculty.html">Faculty guide</a> · Learning materials, not a hosted ServiceNow instance</span>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

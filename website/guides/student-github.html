@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student GitHub guide | ServiceNow Industry Project Hub</title>
+  <meta name="description" content="ServiceNow Industry Project Hub for 15 assigned student projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="mark">SN</span>
+        <span>ServiceNow Industry Project Hub<small>15 STUDENTS · 15 PROJECTS</small></span>
+      </a>
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav" id="site-nav" data-nav>
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#assignments">Assignments</a>
+        <a href="../faculty/index.html">Faculty</a>
+        <a href="../guides/student-github.html" aria-current="page">GitHub guide</a>
+      </nav>
+    </div>
+  </header>
+  
+  <main id="main" class="section"><div class="wrap">
+    <h1>Student GitHub publishing guide</h1>
+    <p>Publish only your assigned project, and only to your own GitHub account.</p>
+    <ol>
+      <li>Open the hub and find your student slot.</li>
+      <li>Open that project page and download that package only.</li>
+      <li>Extract the ZIP.</li>
+      <li>Create a repository in your own GitHub account. Suggested names:</li>
+    </ol>
+    <ul><li>Student 01: <code>servicenow-project-01-incident-management</code></li><li>Student 02: <code>servicenow-project-02-automated-incident-assignment</code></li><li>Student 03: <code>servicenow-project-03-sla-monitoring</code></li><li>Student 04: <code>servicenow-project-04-employee-onboarding</code></li><li>Student 05: <code>servicenow-project-05-access-request-approval</code></li><li>Student 06: <code>servicenow-project-06-hardware-service-catalog</code></li><li>Student 07: <code>servicenow-project-07-change-risk-assessment</code></li><li>Student 08: <code>servicenow-project-08-duplicate-incident-detection</code></li><li>Student 09: <code>servicenow-project-09-cmdb-management</code></li><li>Student 10: <code>servicenow-project-10-it-asset-management</code></li><li>Student 11: <code>servicenow-project-11-rest-api-integration</code></li><li>Student 12: <code>servicenow-project-12-data-import-engine</code></li><li>Student 13: <code>servicenow-project-13-acl-security-framework</code></li><li>Student 14: <code>servicenow-project-14-vulnerability-remediation</code></li><li>Student 15: <code>servicenow-project-15-incident-resolution-assistant</code></li></ul>
+    <p>Use the publishing steps inside your package, or run <code>bash scripts/publish-to-github.sh</code> from the extracted folder.</p>
+    <p>Never share a GitHub password. Never paste a token into the repository. The faculty account must not be used to publish student repositories.</p>
+  </div></main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>ServiceNow Industry Project Hub · One project per student</span>
+      <span><a href="../guides/faculty.html">Faculty guide</a> · Learning materials, not a hosted ServiceNow instance</span>
+    </div>
+  </footer>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

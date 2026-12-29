@@ -1,0 +1,4 @@
+name,serial_number,owner_email
+LAP-001,sn-1001,student.one@example.com
+LAP-002,sn-1002,
+,sn-1003,student.two@example.com

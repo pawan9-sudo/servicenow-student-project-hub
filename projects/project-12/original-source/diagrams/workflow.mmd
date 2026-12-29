@@ -1,0 +1,12 @@
+flowchart TD
+  S0["Upload CSV"]
+  S1["Staging table"]
+  S2["onBefore validation"]
+  S3["Coalesce match"]
+  S4["Insert or update"]
+  S5["Review history"]
+  S0 --> S1
+  S1 --> S2
+  S2 --> S3
+  S3 --> S4
+  S4 --> S5
